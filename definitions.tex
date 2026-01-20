@@ -1,0 +1,181 @@
+\usepackage{mdframed}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[hypcap=false]{caption}
+\usepackage[most]{tcolorbox}
+
+\setcounter{secnumdepth}{3}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% Define some useful math shortcuts and
+% operators %%%%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareMathOperator{\polylog}{polylog}
+\DeclareMathOperator*{\PROB}{Pr}
+\DeclareMathOperator*{\bbE}{\mathbb{E}}
+\DeclareMathOperator*{\Tr}{Tr}
+\DeclareMathOperator*{\re}{Re}
+
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\newcommand{\lclass}{\mathsf{L}}
+\newcommand{\p}{\mathsf{P}}
+\newcommand{\np}{\mathsf{NP}}
+\newcommand{\conp}{\mathsf{coNP}}
+\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\hashp}{\mathsf{\#P}}
+\newcommand{\pp}{\mathsf{PP}}
+\newcommand{\pspace}{\mathsf{PSPACE}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\NEXP}{\mathsf{NEXP}}
+\newcommand{\e}{\mathsf{E}}
+\newcommand{\bpp}{\mathsf{BPP}}
+\newcommand{\promisebpp}{\mathsf{PromiseBPP}}
+\newcommand{\postbpp}{\mathsf{PostBPP}}
+\newcommand{\sampbpp}{\mathsf{SampBPP}}
+\newcommand{\apxsampbpp}{\mathsf{ApxSampBPP}}
+\newcommand{\fbpp}{\mathsf{FBPP}}
+\newcommand{\ppoly}{\mathsf{P}/\mathsf{poly}}
+\newcommand{\bqp}{\mathsf{BQP}}
+\newcommand{\eqp}{\mathsf{EQP}}
+\newcommand{\promisebqp}{\mathsf{PromiseBQP}}
+\newcommand{\postbqp}{\mathsf{PostBQP}}
+\newcommand{\sampbqp}{\mathsf{SampBQP}}
+\newcommand{\apxsampbqp}{\mathsf{ApxSampBQP}}
+\newcommand{\fbqp}{\mathsf{FBQP}}
+\newcommand{\bqppoly}{\mathsf{BQP}/\mathsf{poly}}
+\newcommand{\bqpqpoly}{\mathsf{BQP}/\mathsf{qpoly}}
+\newcommand{\ma}{\mathsf{MA}}
+\newcommand{\am}{\mathsf{AM}}
+\newcommand{\ip}{\mathsf{IP}}
+\newcommand{\mip}{\mathsf{MIP}}
+\newcommand{\ac}{\mathsf{AC}}
+\newcommand{\szk}{\mathsf{SZK}}
+\newcommand{\awpp}{\mathsf{AWPP}}
+\newcommand{\qma}{\mathsf{QMA}}
+\newcommand{\qcma}{\mathsf{QCMA}}
+\newcommand{\qip}{\mathsf{QIP}}
+\newcommand{\qmip}{\mathsf{QMIP}}
+\newcommand{\qnc}{\mathsf{QNC}}
+\newcommand{\adapt}{\mathsf{Adapt}}
+\newcommand{\post}{\mathsf{Post}}
+\newcommand{\apxsamp}{\mathsf{ApxSamp}}
+\newcommand{\f}{\mathsf{F}}
+\newcommand{\adpostbqp}{\mathsf{AdPostBQP}}
+\newcommand{\rwbqp}{\mathsf{RwBQP}}
+\newcommand{\cbqp}{\mathsf{CBQP}}
+\newcommand{\nacqp}{\mathsf{naCQP}}
+\newcommand{\pdqp}{\mathsf{PDQP}}
+\newcommand{\qc}{\mathsf{QC}}
+\newcommand{\cm}{\mathsf{CM}}
+
+\newcommand{\dtime}{\mathsf{DTIME}}
+\newcommand{\ntime}{\mathsf{NTIME}}
+\newcommand{\poly}{\mathsf{poly}}
+\newcommand{\TIME}{\mathsf{TIME}}
+\newcommand{\NOT}{\mathsf{NOT}}
+\newcommand{\CNOT}{\mathsf{CNOT}}
+\newcommand{\CCX}{\mathsf{Toffoli}}
+\newcommand{\Hadamard}{\mathsf{H}}
+\newcommand{\hsp}{\mathsf{HSP}}
+\newcommand{\OR}{\mathsf{OR}}
+\newcommand{\AND}{\mathsf{AND}}
+\newcommand{\parity}{\mathsf{PARITY}}
+\newcommand{\majority}{\mathsf{MAJORITY}}
+\newcommand{\approxdeg}{\tilde{\text{deg}}}
+\newcommand{\sat}{\texttt{SAT}}
+\newcommand{\pcp}{\texttt{PCP}}
+\newcommand{\forrelation}{\texttt{Forrelation}}
+\newcommand{\comp}{\mathsf{comp}}
+\newcommand{\sound}{\mathsf{sound}}
+
+\newcommand{\expectation}[2][]{\bbE_{#1}\left[#2\right]}
+\newcommand{\pr}[2][]{\PROB_{#1}\left[#2\right]}
+\newcommand{\abs}[2][]{\left|#2\right|_{#1}}
+\newcommand{\norm}[2][]{\left|\left|#2\right|\right|_{#1}}
+\newcommand{\brakett}[2]{\braket{#1|#2}}
+\newcommand{\ketbraa}[2]{\ket{#1}\bra{#2}}
+\newcommand{\ketbra}[1]{\ketbraa{#1}{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% Define some useful colors %%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{ocre}{RGB}{243,102,25}
+\definecolor{mygray}{RGB}{243,243,244}
+\definecolor{deepGreen}{RGB}{26,111,0}
+\definecolor{shallowGreen}{RGB}{235,255,255}
+\definecolor{deepBlue}{RGB}{61,124,222}
+\definecolor{shallowBlue}{RGB}{235,249,255}
+\definecolor{codegray}{rgb}{0.98,0.97,0.93}
+\definecolor{cottoncandy}{rgb}{1.0, 0.84, 0.95}
+\definecolor{darkcerulean}{rgb}{0.03, 0.27, 0.49}
+\definecolor{darkcyan}{rgb}{0.0, 0.50, 0.45}
+\definecolor{amber}{rgb}{1.0, 0.75, 0.0}
+\definecolor{darkamber}{rgb}{1.0, 0.4, 0.2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% Boxes Environments %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{mytheoremstyle}{3pt}{3pt}{\normalfont}{0cm}{\rmfamily\bfseries}{}{1em}{{\color{black}\thmname{#1}~\thmnumber{#2}}\thmnote{\,--\,#3}}
+\newtheoremstyle{myproblemstyle}{3pt}{3pt}{\normalfont}{0cm}{\rmfamily\bfseries}{}{1em}{{\color{black}\thmname{#1}~\thmnumber{#2}}\thmnote{\,--\,#3}}
+\theoremstyle{mytheoremstyle}
+\newmdtheoremenv[linewidth=1pt,backgroundcolor=shallowGreen,linecolor=deepGreen,leftmargin=0pt,innerleftmargin=20pt,innerrightmargin=20pt,]{theorem}{Theorem}[section]
+\newmdtheoremenv[linewidth=1pt,backgroundcolor=shallowBlue,linecolor=deepBlue,leftmargin=0pt,innerleftmargin=20pt,innerrightmargin=20pt,]{definition}{Definition}[section]
+\newmdtheoremenv[linewidth=1pt,backgroundcolor=cottoncandy!75,linecolor=darkcyan,leftmargin=0pt,innerleftmargin=20pt,innerrightmargin=20pt,nobreak=true,]{lemma}{Lemma}[section]
+\newmdtheoremenv[linewidth=1pt,backgroundcolor=amber!33,linecolor=darkamber,leftmargin=0pt,innerleftmargin=20pt,innerrightmargin=20pt,nobreak=true,]{corollary}{Corollary}[section]
+\newmdtheoremenv[linewidth=1pt,backgroundcolor=codegray!33,linecolor=black,leftmargin=0pt,innerleftmargin=20pt,innerrightmargin=20pt,nobreak=true,]{example}{Example}[section]
+\theoremstyle{myproblemstyle}
+\newmdtheoremenv[linecolor=black,leftmargin=0pt,innerleftmargin=10pt,innerrightmargin=10pt,]{problem}{Problem}[section]
+
+\newtheorem*{question}{Question}
+
+\newcommand\orangebox[1]{{\fcolorbox{{ocre}}{{mygray}}{{\hspace{{1em}}#1\hspace{{1em}}}}}}
+
+\newlength{\protowidth}
+\newfloat{fprotocol}{hbtp}{loc}
+\floatname{fprotocol}{Protocol}
+
+\numberwithin{fprotocol}{section}
+\numberwithin{figure}{section}
+\numberwithin{equation}{section}
+
+\newcommand{\protocol}[3]{
+  {
+    \begin{center}
+      \setlength{\protowidth}{\textwidth}
+      \addtolength{\protowidth}{-3\intextsep}
+
+      \begin{minipage}{\textwidth}
+        \fcolorbox{darkcerulean}{darkcerulean!10}{
+          \small
+          \hbox{\quad
+            \begin{minipage}{\protowidth}
+              \begin{center}
+                {\bf #1}
+              \end{center}
+              #3
+            \end{minipage}
+          \quad}
+        }
+        \captionof{fprotocol}{#2}
+      \end{minipage}
+    \end{center}
+} }
+
+\newtcolorbox[auto counter,number
+within=section]{solution}[1][]{every
+  float=\centering,breakable,enhanced,adjusted title={Question
+\thetcbcounter},#1,colback=codegray,colframe=darkcerulean!50!black}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

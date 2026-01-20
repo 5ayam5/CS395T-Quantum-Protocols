@@ -1,0 +1,141 @@
+\section{Lecture 2}
+
+\subsection{Some Things about the EPR Pair}
+
+\begin{lemma}[EPR Characterization Property]
+  The EPR pair is the only state with the property that if Alice and
+  Bob measure in the same basis (specifically the Z and X basis),
+  they always get the same outcome.
+\end{lemma}
+
+Now, imagine that there are two parties, Alice and Bob, who claim to
+share an EPR pair. That is, they are notorious state liars. However,
+they are measurement truthers, and therefore, you can put them in
+separate rooms and ask them to measure their qubits in a basis of
+your choice. The best strategy for you to verify that they indeed
+share an EPR pair is to randomly ask them to measure in either the Z
+or X basis and check if their outcomes match. If Alice and Bob are
+being truthful, then with probability 1, their outcomes will match.
+
+\subsubsection{The CHSH Game}
+This game involves two players, Alice and Bob, who are not allowed to
+communicate during the game, however, they can agree on a strategy
+beforehand. A referee (typically called Rafael, \textit{they try to
+be punny}), samples two random bits, $x$ and $y$, uniformly at random
+and sends $x$ to Alice and $y$ to Bob. Alice and Bob then respond
+with bits $a$ and $b$, respectively. Alice and Bob win the game if
+$a\oplus b = x \land y$.
+
+If Alice and Bob are classical players, then the best strategy can
+win with at most a $75\%$ probability (Bell's inequality). However,
+if Alice and Bob are allowed to use a quantum strategy, then they can
+win with a probability of $\cos^2(\pi/8) \approx 85\%$.
+
+Now, a natural question is whether the $\cos^2(\pi/8)$ winning
+probability is optimal for quantum players. This is in fact true and
+is known as Tsirelson's bound or Tsirelson's inequality. In the next
+lecture, will not only show that this is the optimal bound, but in
+fact there is a unique strategy that achieves this bound.
+
+Let the projective measurement done by Alice be $P = \{P_0, P_1\}$
+and the projective measurement done by Bob be $Q = \{Q_0, Q_1\}$.
+Then, we can write,
+\begin{align*}
+  \pr{\text{agree}} &= 1 - \pr{\text{disagree}}\\
+  &= \frac{1}{2}\pr{\text{agree}} + \frac{1}{2}\left(1 -
+  \pr{\text{disagree}}\right)\\
+  &= \frac{1}{2} + \frac{1}{2}\left(\pr{\text{agree}} -
+  \pr{\text{disagree}}\right),
+\end{align*}
+where, the term $\pr{\text{agree}} - \pr{\text{disagree}}$ is called the
+\textit{bias}. Now, we have,
+\begin{align*}
+  \pr{\text{agree}} &= \brakett{\psi| P_0 \otimes Q_0}{\psi} +
+  \brakett{\psi| P_1 \otimes Q_1}{\psi}\\
+  \pr{\text{disagree}} &= \brakett{\psi| P_0 \otimes Q_1}{\psi} +
+  \brakett{\psi| P_1 \otimes Q_0}{\psi}\\
+  \implies \text{bias} &= \brakett{\psi| (P_0 - P_1) \otimes (Q_0 - Q_1)}{\psi}
+\end{align*}
+We can call the operators $A = P_0 - P_1$ and $B = Q_0 - Q_1$. These
+operators satisfy the following properties,
+\begin{enumerate}
+  \item They have $\pm 1$ eigenvalues, i.e., $A^2 = I$ and $B^2 = I$.
+  \item They are Hermitian, i.e., $A = A^\dagger$ and $B = B^\dagger$.
+\end{enumerate}
+Such pairs of operators are called \textit{binary observables}. We
+can now simplify $\pr{\text{agree}}$ as \[\pr{\text{agree}} =
+\frac{1}{2} + \frac{1}{2}\brakett{\psi | A \otimes B}{\psi}\]
+
+\begin{example}[Binary Observables]
+  Some examples of binary observables are:
+  \begin{enumerate}
+    \item ``output $0$ always'': $P_0 = I$, $P_1 = 0$ $\implies A = I$.
+    \item Z basis: $P_0 = \ketbra{0}, P_1 = \ketbra{1}$ $\implies A =
+      \begin{pmatrix}
+        1 & 0\\
+        0 & -1
+      \end{pmatrix}$.
+    \item X basis: $P_0 = \ketbra{+}, P_1 = \ketbra{-}$ $\implies A =
+      \begin{pmatrix}
+        0 & 1\\
+        1 & 0
+      \end{pmatrix}$.
+    \item The Hadamard matrix, $H =
+      \begin{pmatrix}
+        \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\
+        \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}}
+      \end{pmatrix} = \frac{X + Z}{\sqrt{2}}$
+  \end{enumerate}
+\end{example}
+
+Note: A binary observable is also a unitary operator since $A
+A^\dagger = A^2 = I$.
+
+\begin{example}[Performing $Z \otimes Z$ Measurement on EPR Pair]
+  Consider the EPR pair $\ket{\text{EPR}} = \frac{1}{\sqrt{2}}(\ket{00}
+  + \ket{11})$. We want to perform the $Z \otimes Z$ measurement on
+  this state. The probability that both Alice and Bob agree on their outcome is,
+  \begin{align*}
+    \pr{\text{agree}} &= \brakett{\text{EPR}| Z \otimes Z}{\text{EPR}}\\
+    &= \frac{1}{2}(\bra{00} + \bra{11})(Z \otimes Z)(\ket{00} +
+    \ket{11})\\
+    &= \frac{1}{2}(\bra{00} + \bra{11})(\ket{00} + \ket{11})\\
+    &= 1
+  \end{align*}
+  This also tells us that $\ket{\text{EPR}}$ is an eigenvector of $Z \otimes Z$.
+\end{example}
+
+Now going back to the CHSH game, we can define four binary observables,
+$A_0, A_1$ for Alice and $B_0, B_1$ for Bob. Here, $A_x$ is the
+observable that Alice uses when she receives input $x$ from Rafael, and
+similarly for Bob. Therefore, we can write,
+\begin{align*}
+  \pr{\text{win}} &= \frac{1}{4}\left(\left(\frac{1}{2} + \brakett{\psi |
+    A_0 \otimes B_0}{\psi}\right) + \left(\frac{1}{2} + \brakett{\psi
+        | A_0 \otimes
+    B_1}{\psi}\right)\right.\\
+    &\qquad\left.+ \left(\frac{1}{2} + \brakett{\psi | A_1
+    \otimes B_0}{\psi}\right) +
+  \left(\frac{1}{2} - \brakett{\psi | A_1 \otimes B_1}{\psi}\right)\right)\\
+  &= \frac{1}{2} + \frac{1}{8}\brakett{\psi | (A_0 \otimes B_0 + A_0
+  \otimes B_1 + A_1 \otimes B_0 - A_1 \otimes B_1)}{\psi}
+\end{align*}
+
+What if Alice and Bob are deterministic players? Then we have $A_i = a_i I$
+and $B_i = b_i I$ for $a_i, b_i \in \{+1, -1\}$. Therefore,
+\begin{align*}
+  \pr{\text{win}} &= \frac{1}{2} + \frac{1}{8}\brakett{\psi | (a_0
+      b_0 I \otimes I + a_0 b_1 I \otimes I + a_1 b_0 I \otimes I - a_1
+  b_1 I \otimes I)}{\psi}\\
+  &= \frac{1}{2} + \frac{1}{8}(a_0 b_0 + a_0 b_1 + a_1 b_0 - a_1 b_1)\\
+  &= \frac{1}{2} + \frac{1}{8}\left(a_0(b_0 + b_1) + a_1(b_0 - b_1)\right)
+\end{align*}
+Now, since we want to maximize the winning probability, we can set
+$a_0 = \text{sgn}(b_0 + b_1)$ and $a_1 = \text{sgn}(b_0 - b_1)$.
+However, note that $b_0, b_1 \in \{+1, -1\}$, and therefore, either
+$b_0 + b_1 = 0$ or $b_0 - b_1 = 0$. This implies that the winning
+probability can be bounded as,
+\begin{align*}
+  \pr{\text{win}} &\leq \frac{1}{2} + \frac{1}{8}(2)\\
+  &= \frac{3}{4}
+\end{align*}

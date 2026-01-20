@@ -1,0 +1,5 @@
+Icon?
+.DS_Store
+Notes/*
+!Notes/*.tex
+!Notes/notes.pdf
