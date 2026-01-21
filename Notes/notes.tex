@@ -26,13 +26,23 @@
 % Other Settings
 \setlength{\marginparwidth}{2cm}
 \counterwithout{section}{chapter}
-\input{../definitions.tex}
+
+\ExplSyntaxOn%
+\NewDocumentCommand{\getenv}{om}
+{
+  \sys_get_shell:nnN { kpsewhich ~ --var-value ~ #2 } % texlab: ignore
+  { \cctab_select:N \c_str_cctab } \l_tmpa_tl
+  \tl_trim_spaces:N \l_tmpa_tl
+  \IfNoValueTF{ #1 }
+  { \tl_use:N \l_tmpa_tl }
+  { \tl_set_eq:NN #1 \l_tmpa_tl }
+}
+\ExplSyntaxOff%
+\getenv[\HOME]{HOME}
+\input{\HOME/Documents/definitions.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% Page Setting %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \geometry{a4paper}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%% Define an orangebox command %%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand\orangebox[1]{\fcolorbox{ocre}{mygray}{\hspace{1em}#1\hspace{1em}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Plotting Settings %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,7 +58,6 @@
 
 \begin{document}
 \maketitle
-
 \tableofcontents
 
 \chapter{Part 1: Entanglement Testing}
