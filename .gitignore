@@ -3,3 +3,7 @@ Icon?
 Notes/*
 !Notes/*.tex
 !Notes/notes.pdf
+homeworks/**
+!homeworks/*/
+!homeworks/**/*.tex
+!homeworks/**/*.pdf

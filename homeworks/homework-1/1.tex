@@ -1,0 +1,114 @@
+\section{EPR State}
+Recall that we write $\epr$ for the state \[\epr =
+\frac{1}{\sqrt{2}}\left(\ket{00} + \ket{11}\right).\]
+
+\begin{solution}[label=ques:1a]
+  \begin{question}
+    Suppose that $U$ is a $2\times 2$ unitary matrix. Show that
+    \[(U \otimes I)\cdot\epr = (I \otimes U^T)\cdot\epr.\]
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Let the matrix $U$ be given by
+    \[U =
+      \begin{pmatrix}
+        u_{00} & u_{01}\\
+        u_{10} & u_{11}
+    \end{pmatrix}.\]
+    Now, we can write $(U \otimes I)\cdot\epr$ as
+    \begin{align*}
+      (U \otimes I)\cdot\epr &=
+      \frac{1}{\sqrt{2}}\left(U\ket{0}\ket{0} + U\ket{1}\ket{1}\right) \\
+      &= \frac{1}{\sqrt{2}}\left((u_{00}\ket{0} +
+      u_{10}\ket{1})\ket{0} + (u_{01}\ket{0} + u_{11}\ket{1})\ket{1}\right) \\
+      &= \frac{1}{\sqrt{2}}\left(u_{00}\ket{00} + u_{10}\ket{10} +
+      u_{01}\ket{01} + u_{11}\ket{11}\right)\\
+      &= \frac{1}{\sqrt{2}}\left(u_{00}\ket{00} + u_{01}\ket{01} +
+      u_{10}\ket{10} + u_{11}\ket{11}\right)\\
+      &= \frac{1}{\sqrt{2}}\left(\ket{0}(u_{00}\ket{0} +
+      u_{01}\ket{1}) + \ket{1}(u_{10}\ket{0} + u_{11}\ket{1})\right) \\
+      &= \frac{1}{\sqrt{2}}\left(\ket{0}U^T\ket{0} + \ket{1}U^T\ket{1}\right) \\
+      &= (I \otimes U^T)\cdot\epr.
+    \end{align*}
+    Hence, proved.
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1b]
+  \begin{question}
+    Use part~\ref{ques:1a} to show that \[(U\otimes U^*)\cdot\epr = \epr,\]
+    where $U^*$ denotes the entrywise complex conjugate of $U$.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Note that $U^*$ is a unitary matrix with its inverse given by
+    \[{\left(U^*\right)}^\dagger = {\left({\left(U^*\right)}^*\right)}^T = U^T\]
+    Therefore, from part~\ref{ques:1a}, we have
+    \[(U \otimes U^*)\cdot\epr = (I \otimes U^T)(I\otimes
+    U^*)\cdot\epr = (I \otimes U^* U^T)\cdot\epr = \epr.\]
+    Hence, proved.
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1c]
+  \begin{question}
+    Show that for any orthonormal basis $\ket{u}, \ket{v}$,
+    \[\epr = \frac{1}{\sqrt{2}}\left(\ket{u}\ket{\bar{u}} +
+    \ket{v}\ket{\bar{v}}\right),\]
+    where given $\ket{a} = a_0\ket{0} + a_1\ket{1}$, $\ket{\bar{a}} =
+    \overline{a_0}\ket{0} + \overline{a_1}\ket{1}$.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Let $U$ be the unitary matrix that performs change of basis from
+    $\{\ket{0}, \ket{1}\}$ to $\{\ket{u}, \ket{v}\}$. That is,
+    \[U\ket{0} = \ket{u}, U\ket{1} = \ket{v}.\]
+    Note that for any orthonormal basis, there exists a unitary
+    matrix that performs the above transformation, and vice versa.
+    Now, from part~\ref{ques:1b}, we have
+    \begin{align*}
+      \epr &= (U \otimes U^*)\cdot\epr \\
+      &= (U \otimes U^*)\cdot
+      \frac{1}{\sqrt{2}}\left(\ket{0}\ket{0} + \ket{1}\ket{1}\right) \\
+      &= \frac{1}{\sqrt{2}}\left(U\ket{0} \otimes U^*\ket{0} +
+      U\ket{1} \otimes U^*\ket{1}\right) \\
+      &= \frac{1}{\sqrt{2}}\left(\ket{u}\ket{\bar{u}} +
+      \ket{v}\ket{\bar{v}}\right).
+    \end{align*}
+    Hence, proved.
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1d]
+  \begin{question}
+    Reprove part~\ref{ques:1c} by simply expanding $\ket{u},
+    \ket{\bar{u}}, \ket{v}$, and $\ket{\bar{v}}$ in the standard
+    basis and calculating from there.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Let $\ket{u} = u_0\ket{0} + u_1\ket{1}$ and $\ket{v} = v_0\ket{0}
+    + v_1\ket{1}$. Then, we have
+    \begin{align*}
+      &\frac{1}{\sqrt{2}}\left(\ket{u}\ket{\bar{u}} +
+      \ket{v}\ket{\bar{v}}\right) \\
+      &= \frac{1}{\sqrt{2}}\left((u_0\ket{0} + u_1\ket{1})(\overline{u_0}\ket{0}
+        + \overline{u_1}\ket{1}) + (v_0\ket{0} +
+        v_1\ket{1})(\overline{v_0}\ket{0}
+      + \overline{v_1}\ket{1})\right) \\
+      &= \frac{1}{\sqrt{2}}\left((|u_0|^2 + |v_0|^2)\ket{00} +
+        (u_0\overline{u_1} + v_0\overline{v_1})\ket{01}\right.\\
+        &\quad\left.+ (u_1\overline{u_0} + v_1\overline{v_0})\ket{10} +
+      (|u_1|^2 + |v_1|^2)\ket{11}\right).
+    \end{align*}
+    Since $\ket{u}$ and $\ket{v}$ are orthonormal, and they form the
+    columns of a unitary matrix (and therefore, the rows are also
+    orthonormal), we have
+    $|u_0|^2 + |v_0|^2 = 1$, $|u_1|^2 + |v_1|^2 = 1$, $u_0\overline{u_1}
+    + v_0\overline{v_1} = 0$, and $u_1\overline{u_0} +
+    v_1\overline{v_0} = 0$. Thus,
+    the above expression simplifies to
+    \[\frac{1}{\sqrt{2}}\left(\ket{00} + \ket{11}\right) = \epr.\]
+    Hence, proved.
+  \end{proof}
+\end{solution}

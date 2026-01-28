@@ -1,0 +1,42 @@
+\section{Compatible Observables}
+\begin{solution}[label=ques:3]
+  \begin{question}
+    Let $P = \{P_0, P_1\}$ and $Q = \{Q_0, Q_1\}$ be two-outcome
+    projective measurements. We say $P$ and $Q$ are
+    \textit{compatible} if $P_0$ commutes with $Q_0$, $P_0$ commutes
+    with $Q_1$, $P_1$ commutes with $Q_0$, and $P_1$ commutes with $Q_1$.
+    \par Show that $P$ and $Q$ are compatible if and only if the
+    corresponding binary observables $A = P_0 - P_1$ and $B = Q_0 -
+    Q_1$ commute.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    ($\implies$) We know that $P$ and $Q$ are \textit{compatible}.
+    Therefore, we have
+    \begin{align*}
+      A\cdot B &= (P_0 - P_1)(Q_0 - Q_1)\\
+      &= P_0Q_0 - P_0Q_1 - P_1Q_0 + P_1Q_1\\
+      &= Q_0P_0 - Q_1P_0 - Q_0P_1 + Q_1P_1\\
+      &= (Q_0 - Q_1)(P_0 - P_1)\\
+      &= B\cdot A
+    \end{align*}
+    Hence, proved.
+    \par ($\impliedby$) We know that $A$ and $B$ commute. We can
+    write $P_0, P_1, Q_0, Q_1$ as (using the fact $P_0 + P_1 = I$ and
+    $Q_0 + Q_1 = I$),
+    \begin{align*}
+      P_0 = \frac{I + A}{2},\quad P_1 = \frac{I - A}{2},\\
+      Q_0 = \frac{I + B}{2},\quad Q_1 = \frac{I - B}{2}.
+    \end{align*}
+    Therefore, we have
+    \begin{align*}
+      P_0Q_0 &= \frac{(I + A)(I + B)}{4}\\
+      &= \frac{I + A + B + AB}{4}\\
+      &= \frac{I + B + A + BA}{4}\\
+      &= \frac{(I + B)(I + A)}{4}\\
+      &= Q_0P_0
+    \end{align*}
+    Similarly, we can show that $P_0$ commutes with $Q_1$, $P_1$
+    commutes with $Q_0$, and $P_1$ commutes with $Q_1$. Hence, proved.
+  \end{proof}
+\end{solution}

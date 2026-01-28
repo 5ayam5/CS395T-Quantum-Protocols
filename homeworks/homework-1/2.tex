@@ -1,0 +1,38 @@
+\section{Tensor Eigenstates}
+\begin{solution}[label=ques:2]
+  \begin{question}
+    Is there a $2$-qubit state $\ket{\psi}$ such that for any
+    $2\times 2$ unitary matrix $U$, $\ket{\psi}$ is an eigenstate of
+    $U \otimes U$? If yes, find it. If not, explain why.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Yes, the $\frac{\ket{01} - \ket{10}}{\sqrt{2}}$ state is the
+    unique state with this property (up to a multiplicative global phase).
+
+    \par To prove this, consider the space spanned by $2$ qubits.
+    This space can be divided into two subspaces, one that is
+    symmetric in the two qubits (and thus invariant to the $\SWAP$
+    operator), and one that is anti-symmetric in
+    the two qubits (which is also invariant to $\SWAP$ but adds a
+    global phase of $-1$). The symmetric subspace is spanned by the states
+    $\ket{00}, \ket{11}$, and $\frac{\ket{01} + \ket{10}}{\sqrt{2}}$,
+    while the anti-symmetric subspace is spanned by the state
+    $\frac{\ket{01} - \ket{10}}{\sqrt{2}}$. In other words, the
+    symmetric space has a dimension of $3$, while the anti-symmetric
+    space has a dimension of $1$. Therefore, any unitary
+    transformation $U \otimes U$ will map the states that belong to
+    either of these subspaces to states within the same subspace.
+    This is because, for any unitary $U$, $U\otimes U$ commutes with
+    $\SWAP$.
+    \par Now, consider a state $\ket{\psi}$ that is an eigenstate of
+    $U \otimes U$ for any unitary $U$. Since we know that $U \otimes U$
+    preserves the symmetric and anti-symmetric subspaces, $\ket{\psi}$
+    must belong to the anti-symmetric subspace. This is because, the action
+    of $U \otimes U$ on a subspace with dimension $1$ will only affect the
+    phase, without modifying the state itself.
+    \par Therefore, the only state that satisfies the condition of being
+    an eigenstate of $U \otimes U$ for any unitary $U$ is the state
+    $\frac{\ket{01} - \ket{10}}{\sqrt{2}}$, up to a global phase.
+  \end{proof}
+\end{solution}
