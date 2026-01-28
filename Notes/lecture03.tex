@@ -1,0 +1,191 @@
+\section{Lecture 3}
+
+We will show in today's lecture that the winning probability of the
+CHSH game is upper bounded by $\cos^2(\pi/8) \approx 0.85$ and that
+there is a unique strategy that achieves this winning probability.
+In~\eqref{eq:chsh-winning-probability}, we choose $\ket{\psi} =
+\epr$, $A_0 = X$, $A_1 = Z$, $B_0 = \frac{X + Z}{\sqrt{2}} = H$ and
+$B_1 = \frac{X - Z}{\sqrt{2}}$. We can write the inner product as
+\begin{equation}
+  \begin{aligned}
+    &\brakett{\text{EPR} | \left(X\otimes \frac{1}{\sqrt{2}}(X + Z) + X
+        \otimes \frac{1}{\sqrt{2}}(X - Z) + Z \otimes
+        \frac{1}{\sqrt{2}}(X + Z) - Z \otimes \frac{1}{\sqrt{2}}(X -
+    Z)\right)}{\text{EPR}}\\
+    = &\brakett{\text{EPR} | \left(\sqrt{2} X \otimes X + \sqrt{2} Z
+    \otimes Z\right)}{\text{EPR}}\\
+    = & 2\sqrt{2}\qquad\text{since the EPR state is invariant under
+    both $X\otimes X$ and $Z \otimes Z$}
+  \end{aligned}
+  \label{eq:chsh-winning-strategy}
+\end{equation}
+This gives us the total winning probability as
+\[\pr{\text{win}} = \frac{1}{2} + \frac{1}{8}(2\sqrt{2}) =
+\cos^2(\pi/8).\]
+
+\subsection{Tsirelson's Inequality}
+We now need to show that the inner product
+in~\eqref{eq:chsh-winning-probability}
+is upper bounded by $2\sqrt{2}$. Let
+\begin{align*}
+  \ket{v_0} &= A_0 \otimes I\ket{\psi},\\
+  \ket{v_1} &= A_1 \otimes I\ket{\psi},\\
+  \ket{w_0} &= I \otimes B_0\ket{\psi},\text{ and}\\
+  \ket{w_1} &= I \otimes B_1\ket{\psi}.
+\end{align*}
+Now we can rewrite the inner product as
+\begin{equation}
+  \brakett{v_0}{w_0} + \brakett{v_0}{w_1} + \brakett{v_1}{w_0} -
+  \brakett{v_1}{w_1} = \brakett{v_0}{\ket{w_0} + \ket{w_1}} +
+  \brakett{v_1}{\ket{w_0} - \ket{w_1}}.
+  \label{eq:tsirelson-inner-product}
+\end{equation}
+Since we want to maximize the above inner product, we require $\ket{v_0}$
+to be in the direction of $\ket{w_0} + \ket{w_1}$ and $\ket{v_1}$ to be in the
+direction of $\ket{w_0} - \ket{w_1}$. Therefore, we can upper
+bound~\eqref{eq:tsirelson-inner-product} as,
+\begin{equation}
+  \begin{aligned}
+    \leq &\norm{\ket{w_0} + \ket{w_1}} + \norm{\ket{w_0} - \ket{w_1}}\\
+    \leq &\sqrt{2\left({\norm{\ket{w_0} + \ket{w_1}}}^2 +
+    {\norm{\ket{w_0} - \ket{w_1}}}^2\right)},\quad\text{ by Cauchy-Schwarz}\\
+    = &\sqrt{2\left(2\norm{\ket{w_0}}^2 + 2\norm{\ket{w_1}}^2\right)} =
+    2\sqrt{{\norm{\ket{w_0}}}^2 + {\norm{\ket{w_1}}}^2} = 2\sqrt{2}.
+  \end{aligned}
+  \label{eq:tsirelson-bound}
+\end{equation}
+The equality in~\eqref{eq:tsirelson-bound} can be achieved by
+choosing any $\ket{w_0}, \ket{w_1}$ that are orthogonal to each other.
+
+\begin{definition}[Incompatible
+  Measurements]\label{def:incompatible-measurements}
+  Suppose a qubit has a definite $Z$ value. Then the qubit does not
+  have a definite $X$ value and measuring $X$ destroys the state. We
+  call any such pair of measurements \textit{incompatible}.
+\end{definition}
+
+\newpage
+\begin{definition}[Commutator]
+  Given two matrices $A$ and $B$, we define their commutator as \[[A,
+  B] = AB - BA.\]
+  If $[A, B] = 0$, we say that $A$ and $B$ commute, and they are
+  compatible measurements.
+  \par In the same vein, we say that two matrices $A$ and $B$ are
+  \textit{anti-commuting} if $AB = -BA$.
+\end{definition}
+
+\begin{theorem}[Anti-Commuting Matrices are
+  Equivalent]\label{thm:anti-commuting-matrices}
+  Let $A$ and $B$ be binary observables that anti-commute, i.e., $AB
+  = -BA$. Then, there exists a unitary $U$ such that
+  \begin{enumerate}
+    \item $UAU^\dagger = X \otimes I$, and
+    \item $UBU^\dagger = Z \otimes I$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anti-commuting-matrices}]
+  We will show the proof for the $2$ dimension case. The higher
+  dimension case will be on Homework~2. Since $A$ is a binary
+  observable, there exists a unitary $V$ such that
+  \[VAV^\dagger = Z.\]
+  Let $A' = V A V^\dagger = Z$ and $B' = V B V^\dagger$. Now $A'$ and
+  $B'$ will also anti-commute, and we have
+  \[A' B' = -B' A' \implies Z B' = -B' Z.\]
+  Now we can solve for $B'$. Let
+  \[B' =
+    \begin{pmatrix}
+      b_{00} & b_{01}\\
+      b_{10} & b_{11}
+  \end{pmatrix}.\]
+  Therefore,
+  \begin{align*}
+    Z B' &=
+    \begin{pmatrix}
+      1 & 0\\
+      0 & -1
+    \end{pmatrix}
+    \begin{pmatrix}
+      b_{00} & b_{01}\\
+      b_{10} & b_{11}
+    \end{pmatrix} =
+    \begin{pmatrix}
+      b_{00} & b_{01}\\
+      -b_{10} & -b_{11}
+    \end{pmatrix},\text{ and}\\
+    -B' Z &= -
+    \begin{pmatrix}
+      b_{00} & b_{01}\\
+      b_{10} & b_{11}
+    \end{pmatrix}
+    \begin{pmatrix}
+      1 & 0\\
+      0 & -1
+    \end{pmatrix} =
+    -
+    \begin{pmatrix}
+      b_{00} & -b_{01}\\
+      b_{10} & -b_{11}
+    \end{pmatrix} =
+    \begin{pmatrix}
+      -b_{00} & b_{01}\\
+      -b_{10} & b_{11}
+    \end{pmatrix}.
+  \end{align*}
+  Equating the two matrices, we get $b_{00} = -b_{00}$ and $b_{11} =
+  -b_{11}$. Therefore, $b_{00} = b_{11} = 0$. Since $B'$ is a binary
+  observable, its eigenvalues are $\pm 1$. Therefore, we have
+  \[{\left(B'\right)}^2 =
+    \begin{pmatrix}
+      0 & b_{01}\\
+      b_{10} & 0
+    \end{pmatrix}^2 =
+    \begin{pmatrix}
+      b_{01} b_{10} & 0\\
+      0 & b_{10} b_{01}
+  \end{pmatrix} = I.\]
+  This gives us $b_{01} b_{10} = 1$. Let $b_{01} = e^{i\theta}$
+  and $b_{10} = e^{-i\theta}$ for some $\theta \in \mathbb{R}$. Therefore,
+  \[B' =
+    \begin{pmatrix}
+      0 & e^{i\theta}\\
+      e^{-i\theta} & 0
+  \end{pmatrix}.\]
+  Now, let
+  \[R =
+    \begin{pmatrix}
+      1 & 0\\
+      0 & e^{i\theta/2}
+  \end{pmatrix}.\]
+  Then,
+  \begin{align*}
+    R B' R^\dagger &=
+    \begin{pmatrix}
+      1 & 0\\
+      0 & e^{i\theta/2}
+    \end{pmatrix}
+    \begin{pmatrix}
+      0 & e^{i\theta}\\
+      e^{-i\theta} & 0
+    \end{pmatrix}
+    \begin{pmatrix}
+      1 & 0\\
+      0 & e^{-i\theta/2}
+    \end{pmatrix}\\
+    &=
+    \begin{pmatrix}
+      0 & e^{i\theta/2}\\
+      e^{-i\theta/2} & 0
+    \end{pmatrix} =
+    \begin{pmatrix}
+      0 & 1\\
+      1 & 0
+    \end{pmatrix} = X.
+  \end{align*}
+  Therefore, we have
+  \begin{align*}
+    R A' R^\dagger &= R Z R^\dagger = Z,\text{ and}\\
+    R B' R^\dagger &= X.
+  \end{align*}
+  Therefore, choosing $U = R V$ gives us the desired result.
+\end{proof}

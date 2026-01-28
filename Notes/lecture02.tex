@@ -109,17 +109,20 @@ Now going back to the CHSH game, we can define four binary observables,
 $A_0, A_1$ for Alice and $B_0, B_1$ for Bob. Here, $A_x$ is the
 observable that Alice uses when she receives input $x$ from Rafael, and
 similarly for Bob. Therefore, we can write,
-\begin{align*}
-  \pr{\text{win}} &= \frac{1}{4}\left(\left(\frac{1}{2} + \brakett{\psi |
-    A_0 \otimes B_0}{\psi}\right) + \left(\frac{1}{2} + \brakett{\psi
-        | A_0 \otimes
-    B_1}{\psi}\right)\right.\\
-    &\qquad\left.+ \left(\frac{1}{2} + \brakett{\psi | A_1
-    \otimes B_0}{\psi}\right) +
-  \left(\frac{1}{2} - \brakett{\psi | A_1 \otimes B_1}{\psi}\right)\right)\\
-  &= \frac{1}{2} + \frac{1}{8}\brakett{\psi | (A_0 \otimes B_0 + A_0
-  \otimes B_1 + A_1 \otimes B_0 - A_1 \otimes B_1)}{\psi}
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \pr{\text{win}} &= \frac{1}{4}\left(\left(\frac{1}{2} + \brakett{\psi |
+      A_0 \otimes B_0}{\psi}\right) + \left(\frac{1}{2} + \brakett{\psi
+          | A_0 \otimes
+      B_1}{\psi}\right)\right.\\
+      &\qquad\left.+ \left(\frac{1}{2} + \brakett{\psi | A_1
+      \otimes B_0}{\psi}\right) +
+    \left(\frac{1}{2} - \brakett{\psi | A_1 \otimes B_1}{\psi}\right)\right)\\
+    &= \frac{1}{2} + \frac{1}{8}\brakett{\psi | (A_0 \otimes B_0 + A_0
+    \otimes B_1 + A_1 \otimes B_0 - A_1 \otimes B_1)}{\psi}
+  \end{aligned}
+  \label{eq:chsh-winning-probability}
+\end{equation}
 
 What if Alice and Bob are deterministic players? Then we have $A_i = a_i I$
 and $B_i = b_i I$ for $a_i, b_i \in \{+1, -1\}$. Therefore,
