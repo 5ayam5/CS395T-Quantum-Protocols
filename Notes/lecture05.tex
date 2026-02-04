@@ -1,0 +1,68 @@
+\section{Lecture 5}
+
+\begin{proof}[Continuation of
+  Proof~\ref{proof:self-testing}]\label{proof:self-testing-continued}
+  We first prove the claim that was stated in the sketch in the
+  previous lecture.
+  \begin{claim}\label{claim:self-testing-anticommute}
+    We claim that $A_0A_1 \otimes I \approx -A_1A_0 \otimes I$.
+  \end{claim}
+  \begin{proof}[Proof of Claim~\ref{claim:self-testing-anticommute}]
+    We start with the definition of $A_0$ and $A_1$,
+    \begin{align*}
+      A_0A_1 \otimes I &= (A_0 \otimes I)(A_1 \otimes I)\\
+      &\approx (A_0 \otimes I)\left(I \otimes \frac{B_0 +
+      B_1}{\sqrt{2}}\right)\\
+      &= A_0 \otimes \frac{B_0 - B_1}{\sqrt{2}}\\
+      &\approx I \otimes \frac{B_0 + B_1}{\sqrt{2}} \frac{B_0 - B_1}{\sqrt{2}}\\
+      &= I \otimes \frac{B_0^2 - B_1^2 + B_0B_1 - B_1B_0}{2}\\
+      &= I \otimes \frac{B_0B_1 - B_1B_0}{2},\quad\text{since } B_0^2
+      = B_1^2 = I\\
+      &= I \otimes \frac{-(B_0 - B_1)(B_0 + B_1)}{2}\\
+      &= -I \otimes \frac{(B_0 - B_1)}{\sqrt{2}} \left(I \otimes
+      \frac{B_0 + B_1}{\sqrt{2}}\right)\\
+      &\approx -I \otimes \frac{(B_0 - B_1)}{\sqrt{2}} (A_1 \otimes I)\\
+      &\approx (A_1 \otimes I)(A_0 \otimes I)\\
+      &= - A_1A_0 \otimes I.
+    \end{align*}
+    And this completes the proof of this claim.
+  \end{proof}
+
+  We can now define the isometry that Alice can perform on her part of the state
+
+  \begin{quantikz}
+    \lstick{$\ket{0_\text{additional}}$} & \gate{H} & \ctrl{1} &
+    \gate{H} & \ctrl{1} & \qw{}\\
+    \lstick{$\ket{\psi_A}$} & \qw{} & \gate{A_0} & \qw{} & \gate{A_1} & \qw{}
+  \end{quantikz}
+
+  With this transformation, we want that Alice performing $A_1$ on
+  her part of the state $\ket{\psi_A}$ should be equivalent to her
+  performing $X$ on the auxiliary qubit after the isometry. That is, we want
+  \[I\otimes A_1 = U_A^\dagger (Z \otimes I) U_A.\]
+  However, this will not be the case and we will actually have
+  \[Z\otimes A_1 = U_A^\dagger (Z \otimes I) U_A,\]
+  however, this will not matter much since $Z$ on the additional
+  qubit will have no effect since we start with $\ket{0}$. We can
+  verify the correctness via circuit transformations (i.e., I am too
+  lazy to \LaTeX{} it out).
+  \par The next question is, what about the $X$ observable? We want to see what
+  \[U_A^\dagger (X \otimes I) U_A\]
+  is equivalent to. When we try to do the circuit transformation as
+  above, we will get stuck when trying to move $A_0$ past $A_1$. This
+  is where Claim~\ref{claim:self-testing-anticommute} comes in handy.
+  Using this claim and the same set of circuit transformations, we will get
+  \[I \otimes A_0 = U_A^\dagger (X \otimes I) U_A.\]
+  We can now do
+  \begin{align*}
+    U_A^\dagger (X \otimes I) U_A \ket{0} \ket{\psi_A} &= (I\otimes
+    A_0) \ket{0}\ket{\psi_A}\\
+    &= (\ketbra{0}\otimes A_0)\ket{0}\ket{\psi}\\
+    \implies (X \otimes I) U_A \ket{0} \ket{\psi_A} &= U_A
+    (\ketbra{0}\otimes A_0)U_A^\dagger U_A \ket{0} \ket{\psi_A}\\
+    \implies (X \otimes I) V_A \ket{\psi_A} &= (V_A A_0
+    V_A^\dagger) V_A \ket{\psi_A}\\
+    \implies (X \otimes I) &\approx V_A A_0 V_A^\dagger
+  \end{align*}
+  And this is one thing that we had set out to prove.
+\end{proof}
