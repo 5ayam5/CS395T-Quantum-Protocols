@@ -2,7 +2,10 @@ Icon?
 .DS_Store
 Notes/*
 !Notes/*.tex
-!Notes/notes.pdf
+!Notes/*.pdf
+scribe/*
+!scribe/*.tex
+!scribe/*.pdf
 homeworks/**
 !homeworks/*/
 !homeworks/**/*.tex

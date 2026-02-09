@@ -1,0 +1,256 @@
+\documentclass[12pt]{article}
+\usepackage{braket}
+\usepackage{scribe}
+
+\DeclareMathOperator*{\PROB}{Pr}
+
+\newcommand{\epr}{\ket{\text{EPR}}}
+\newcommand{\aux}{\ket{\mathsf{aux}}}
+\newcommand{\brakett}[2]{\braket{#1|#2}}
+\newcommand{\ketbra}[1]{\ketbraa{#1}{#1}}
+\newcommand{\ketbraa}[2]{\ket{#1}\bra{#2}}
+\newcommand{\pr}[2][]{\PROB_{#1}\left[#2\right]}
+\newcommand{\norm}[2][]{\left|\left|#2\right|\right|_{#1}}
+
+\Scribe{Sayam Sethi}
+\Lecturer{William Kretschmer}
+\LectureNumber{4}
+\LectureDate{28-January-2026}
+\LectureTitle{Self-Testing Theorem}
+
+\begin{document}
+\MakeScribeTop{}
+
+Once you have a pair of anti-commuting observables, you have a
+partition of the space. A quote you will often see or hear is that
+``A qubit is a pair of anticommuting observables''. Some people will
+take this as the definition of a qubit, while others will take it as
+a joke. But I would say this definitely a very important principle.
+For example, once you can force $X$ and $Z$ measurements, you can
+perform universal quantum computation.
+
+We saw last time the optimal strategy to frame the observables for
+Alice and Bob in the CHSH game. We also used this framework to prove
+Tsirelson's inequality.
+
+\section{Self-Testing Theorem}
+\textit{The authors never really justified why they used this name.
+  What they really
+  show is that if Alice and Bob win the CHSH game with $\cos^2(\pi/8)$
+probability, then they must be holding onto the $\epr$ state.}
+
+Before we get there, there is another question we must answer: Is
+this the \underline{only} optimal strategy? The answer to this
+question is \underline{No}.
+
+Let's do a fun activity where you discuss with your classmates on
+what are some other strategies that Alice and Bob can come up with.
+Some possibilities are (including the ones discussed by the students):
+\begin{enumerate}
+  \item Rotate:
+    \[\ket{\psi} = U_A \otimes U_B \epr\]
+    We can now have $A_0 = U_A X U_A^\dagger$, $B_0 = U_B \frac{X +
+    Z}{\sqrt{2}} U_B^\dagger$, etc.
+  \item Have Alice and Bob share $\ket{\psi} = \epr \otimes \aux$,
+    where $\aux$ is any auxiliary state.
+  \item We can also have a combination of the two:
+    \[\ket{\psi} = (U_A \otimes U_B) (\epr \otimes \aux)\]
+    \textit{A student suggested we can also do $U_A\otimes U_B$ on
+      the tensor product instead of tensoring with the auxiliary
+      state afterwards. Yes, we can do this. A question for the
+    reader: Do you know what this is called?}
+  \item\label{item:qutrit} What if instead of having qubits, Alice
+    and Bob have qutrits? They can then share the state
+    \[\ket{\psi} = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11}) + 0\cdot \ket{22}\]
+    \begin{claim}
+      This state is different from the $\epr$ state, i.e., we cannot write it as
+      \[(U_A \otimes U_B) (\epr \otimes \aux)\]
+      for any choice of $U_A, U_B, \aux$.
+      \par The reason for this is simply because of the dimensions.
+      Alice and Bob will always have states of even dimensions
+      whereas the above state has a dimension of 3.
+    \end{claim}
+    \begin{claim}
+      Alice and Bob can compute $\epr$ using $\ket{\psi}$.
+      \par Alice adds a qubit $\ket{0}$ to her system and applies the map
+      \begin{align*}
+        U: \ket{0}_\text{qutrit}\ket{0}_\text{qubit} &\mapsto
+        \ket{0}_\text{qutrit}\ket{0}_\text{qubit} \\
+        \ket{1}_\text{qutrit}\ket{0}_\text{qubit} &\mapsto
+        \ket{0}_\text{qutrit}\ket{1}_\text{qubit} \\
+        \ket{2}_\text{qutrit}\ket{0}_\text{qubit} &\mapsto
+        \ket{2}_\text{qutrit}\ket{0}_\text{qubit}
+      \end{align*}
+      Note that in the above ket notation, the first element is the
+      qutrit and the second element is the qubit. Bob also does the same.
+
+      After this, we end up with the state:
+      \begin{align*}
+        \ket{\psi}_{AB}\ket{0}_A\ket{0}_B &=
+        \frac{1}{\sqrt{2}}\ket{00}\ket{00} +
+        \frac{1}{\sqrt{2}}\ket{11}\ket{00} + 0\cdot \ket{22}\ket{00}\\
+        &\mapsto \frac{1}{\sqrt{2}}\ket{00}\ket{00} +
+        \frac{1}{\sqrt{2}}\ket{00}\ket{11} + 0\cdot \ket{22}\ket{00}\\
+        &= \ket{00}\otimes \epr
+      \end{align*}
+      Note that in the above expression, the first ket is the qutrits and the
+      second ket is the qubits. We also see that the above map $U$ is
+      not a unitary.
+      \par We can write this transformation as
+      \[\ket{u} \mapsto U\ket{u}\ket{0} = V(I\otimes \ket{0}) \ket{u}\]
+      Where $V$ is a $6\times 3$ matrix, also known as an \textit{isometry}.
+    \end{claim}
+\end{enumerate}
+
+\begin{definition}[Isometry]
+  An isometry is a linear map (or a matrix) $V: \mathcal{H}_1 \to \mathcal{H}_2$
+  such that $V^\dagger V = I_{\mathcal{H}_1}$.
+  \par However, note that this need not be a unitary since it does
+  not necessarily satisfy $VV^\dagger = I_{\mathcal{H}_2}$.
+  \textit{Note: Traditionally, an isometry is defined as a
+    distance-preserving map, i.e., it preserves the inner product.
+  Unitary matrices also have this property.}
+\end{definition}
+
+We can now state the self-testing theorem.
+
+\newpage
+\begin{theorem}[Self-Testing Theorem]\label{thm:self-testing}
+  Suppose that we have
+  \[\brakett{\psi| A_0\otimes B_0 + A_0 \otimes B_1 +
+  A_1 \otimes B_0 - A_1 \otimes B_1}{\psi} = 2\sqrt{2}\]
+  Then, there exist local isometries $V_A, V_B$ such that
+  \[V_A \otimes V_B \ket{\psi}_{AB} = \epr_{AB} \otimes \aux_{AB}\]
+  for some auxiliary state $\aux$.
+
+  \textit{Note that local here means that $V_A$ acts only on Alice's
+  space and $V_B$ acts only on Bob's space.}
+\end{theorem}
+
+Something to note is that when you start writing this down, you need
+to keep in mind where the tensors act. Now, a question that arises
+is, what about the measurements? Will it be the case that
+\[V_A A_0 V_A^\dagger = X \otimes I?\]
+The answer is \underline{No}. We can use the same example from
+item~\ref{item:qutrit},
+\[\ket{\psi} = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11}) + 0\cdot \ket{22}.\]
+It is impossible to determine how the observable acts on the state
+with amplitude $0$, which in this case is the $\ket{22}$ state. $A_0$ could be
+``Measure $\{\ketbra{0} + \ketbra{1}, \ketbra{2}\}$. If we measure
+$\ketbra{0} + \ketbra{1}$, do $X$. If we measure $\ketbra{2}$, do
+something else''. We can only conclude something weaker, that is,
+\[V_A A_0 V_A^\dagger \otimes I_B \epr \aux = X \otimes I_B \epr
+\aux\]
+We will see this so often that we will want to define a new notation for it:
+\begin{definition}[Approx Equal Operators]
+  We say that two operators $M$ and $N$ are approximately equal
+  on the state $\ket{\psi}$, i.e., $M \approx N$ (on $\ket{\psi}$), if
+  \[M \ket{\psi} = N \ket{\psi}.\]
+  When it is clear from the context which state we are talking about,
+  we will simply write $M \approx N$.
+\end{definition}
+Therefore, we can instead write $V_A A_0 V_A^\dagger \approx X \otimes I$.
+\par The operational reason for this is really nice. Let's say you
+have two binary observables $M$ and $N$ such that $M \approx N$.
+Furthermore, let
+$M$ correspond to $P = \{P_0, P_1\}$ and $N$ correspond to $Q =
+\{Q_0, Q_1\}$.
+\begin{claim}\label{claim:approxequal}
+  Then we have the following,
+  \begin{enumerate}
+    \item $\pr[M]{0} = \pr[N]{0}$
+    \item The post-measurement states are identical.
+  \end{enumerate}
+\end{claim}
+\begin{proof}[Proof of Claim~\ref{claim:approxequal}]
+  We know that $M \approx N$, i.e., $M\ket{\psi} = N\ket{\psi}$. Therefore,
+  \begin{align*}
+    (P_0 - P_1)\ket{\psi} &= (Q_0 - Q_1)\ket{\psi}\\
+    \implies (2P_0 - I)\ket{\psi} &= (2Q_0 - I)\ket{\psi},\quad
+    \text{since }P_0 + P_1 = Q_0 + Q_1 = I\\
+    \implies P_0 \ket{\psi} &= Q_0 \ket{\psi}
+  \end{align*}
+  This completes the proof for both parts since the output states are
+  the same, and therefore the probabilities are also the same.
+\end{proof}
+
+We can now prove the self-testing theorem.
+\begin{proof}[Proof of Theorem~\ref{thm:self-testing}]\label{proof:self-testing}
+  \textit{This proof will likely be the most mathy thing we are going
+    to do in the course. So we might not be able to get through the
+    entire proof in this lecture and we will probably need to continue
+  it in the next lecture.}
+
+  \textit{Proof Idea}: Repeat Tsirelson's proof and if you remember
+  we proved a lot of inequalities. The key idea is that if we
+  saturate any of those inequalities, all the inequalities become
+  equalities. We can now use the equalities to deduce some useful
+  properties of the observables.
+
+  We start the proof by defining these $4$ vectors,
+  \begin{align*}
+    \ket{v_0} &= A_0 \otimes I \ket{\psi}\qquad \ket{v_1} = A_1
+    \otimes I \ket{\psi}\\
+    \ket{w_0} &= I \otimes B_0 \ket{\psi}\qquad \ket{w_1} = I \otimes
+    B_1 \ket{\psi}
+  \end{align*}
+  Recall that all these vectors are also unit vectors since $A_0, A_1, B_0, B_1$
+  are binary observables. We also know that
+  \[\brakett{v_0}{w_0} + \brakett{v_0}{w_1} + \brakett{v_1}{w_0} -
+  \brakett{v_1}{w_1} = 2\sqrt{2},\]
+  since we know that Alice and Bob are optimal players. The above can
+  be rewritten as
+  \[\brakett{v_0}{\ket{w_0} + \ket{w_1}} + \brakett{v_1}{\ket{w_0} - \ket{w_1}}
+  \leq \norm{\ket{w_0} + \ket{w_1}} + \norm{\ket{w_0} - \ket{w_1}}\]
+  This tells us that $\ket{v_0}$ is in the direction of
+  $\ket{w_0} + \ket{w_1}$ and $\ket{v_1}$ is in the direction of
+  $\ket{w_0} - \ket{w_1}$. Therefore, we can write
+  \begin{align*}
+    \ket{v_0} &= \frac{\ket{w_0} + \ket{w_1}}{\norm{\ket{w_0} + \ket{w_1}}}\\
+    \ket{v_1} &= \frac{\ket{w_0} - \ket{w_1}}{\norm{\ket{w_0} - \ket{w_1}}}.
+  \end{align*}
+  Last time, we argued that $\norm{\ket{w_0} + \ket{w_1}} +
+  \norm{\ket{w_0} - \ket{w_1}} \leq 2\sqrt{2}$, and that the equality holds
+  when $\ket{w_0} \perp \ket{w_1}$. This tells us that
+  \[\norm{\ket{w_0} + \ket{w_1}} = \norm{\ket{w_0} - \ket{w_1}} = \sqrt{2}.\]
+  We can now rewrite $\ket{v_0}$ and $\ket{v_1}$ as
+  \begin{align*}
+    \ket{v_0} &= \frac{\ket{w_0} + \ket{w_1}}{\sqrt{2}}\\
+    \ket{v_1} &= \frac{\ket{w_0} - \ket{w_1}}{\sqrt{2}}.
+  \end{align*}
+  Now, the last thing we are going to is go back to the definitions,
+  recalling what these vectors are. We have
+  \begin{align*}
+    A_0 \otimes I \ket{\psi} &=
+    \frac{I \otimes B_0 \ket{\psi} + I \otimes B_1 \ket{\psi}}{\sqrt{2}}\\
+    A_1 \otimes I \ket{\psi} &=
+    \frac{I \otimes B_0 \ket{\psi} - I \otimes B_1 \ket{\psi}}{\sqrt{2}}.
+  \end{align*}
+  Now using the notation of approx equal operators, we can rewrite the above as
+  \begin{equation}
+    \begin{aligned}
+      A_0 \otimes I &\approx I \otimes \frac{B_0 + B_1}{\sqrt{2}}\\
+      A_1 \otimes I &\approx I \otimes \frac{B_0 - B_1}{\sqrt{2}}.
+    \end{aligned}
+    \label{eq:self-testing-approx-equal}
+  \end{equation}
+  \textit{Believe it or not, this is the only thing we will need from
+    the proof of Tsirelson's inequality. Note that this also resembles
+  the strategy that Alice and Bob used.}
+  \par Since there isn't enough time to finish the entire proof in this lecture,
+  we will sketch the proof here. The next thing we need to do is to
+  prove that $A_0$ and $A_1$ anti-commute on $\ket{\psi}$, that is,
+  $A_0A_1\otimes I \approx -A_1A_0 \otimes I$. And if you recall from
+  earlier lectures, anti-commuting observables are basically the $X$
+  and $Z$ observables. However, since we will only be able to show
+  appox equal anti-commutativity, we will need to do a bit more work
+  to actually show that these observables are the ones we really want.
+  \par \textit{This is really in the heart of game. This says that
+    the CHSH game is a game that requires anti-commutativity to win
+    optimally. This is different from classical games since you cannot
+  have anti-commuting observables in the classical world.}
+  \par \textit{Similarly, in the future lectures, we will force provers to do
+  things for us by using anit-commuting observables.}
+\end{proof}
+
+\end{document}

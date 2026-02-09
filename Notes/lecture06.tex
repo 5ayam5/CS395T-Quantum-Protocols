@@ -1,0 +1,71 @@
+\section{Lecture 6}
+\begin{proof}[Continuation (part 2) of
+  Proof~\ref{proof:self-testing}]\label{proof:self-testing-continued-part2}
+  Now going back to the original equality we had,
+  \begin{align*}
+    &\brakett{\psi|V_A^\dagger \otimes V_B^\dagger \cdot V_A \otimes
+      V_B\cdot \left(A_0 \otimes B_0 + A_0 \otimes B_1 + A_1 \otimes
+      B_0 - A_1 \otimes B_1\right)\cdot V_A^\dagger \otimes V_B^\dagger
+    \cdot V_A \otimes V_B}{\psi}\\
+    = &\brakett{\psi'| \left(X \otimes \frac{X + Z}{\sqrt{2}} \otimes
+        I + X \otimes \frac{X - Z}{\sqrt{2}}\otimes I + Z \otimes \frac{X
+        + Z}{\sqrt{2}}\otimes I - Z \otimes \frac{X - Z}{\sqrt{2}}
+    \otimes I\right)}{\psi'}\\
+    = &\sqrt{2}\brakett{\psi' | X \otimes X \otimes I + Z \otimes Z
+    \otimes I}{\psi'}\\
+    = &2\sqrt{2}.
+  \end{align*}
+  However, we know from Lemma~\ref{lem:epr-characterization} that the
+  only state with the property that measuring $X \otimes X$ and $Z
+  \otimes Z$ always gives the same outcome is the EPR pair.
+  Therefore, we can state
+  \[\ket{\psi'} = \ket{\text{EPR}} \otimes \ket{\text{aux}}.\]
+  Hence, proved.
+\end{proof}
+
+\begin{claim}[Robust rigidity of winning the CHSH game]
+  If Alice and Bob win the CHSH game with $\cos^2(\pi/8) - \varepsilon$
+  probability then their strategy is $O(\sqrt{\varepsilon})$-close to ideal.
+\end{claim}
+
+\subsection{Application of Self-Testing Theorem and Robust Rigidity}
+
+\subsubsection{Certified Random Number Generation (Einstein-certified
+Randomness)}
+The premise is: Can we get many random bits whose randomness is
+certified by the laws of quantum mechanics? In addition to this, this
+needs to be certified without trusting the device. The protocol works
+as described in Protocol~\ref{proto:randomness-increase}.
+
+\protocol{Increasing Randomness}{A protocol that increases the number
+of random bits by $50\%$ using the CHSH game\label{proto:randomness-increase}}{
+  \begin{enumerate}
+    \item We start with $2n$ random bits.
+    \item These $2n$ bits are used as inputs for $n$ rounds of the
+      CHSH game that are fed to Alice and Bob.
+    \item If Alice and Bob win with probability that is close to
+      $\cos^2(\pi/8)$, then we can use either Alice or Bob's outputs
+      as $n$ additional random bits.
+  \end{enumerate}
+}
+
+Vazirani and Vidick improved the protocol in 2012, which is described
+in Protocol~\ref{proto:cheat-randomness-increase}.
+
+\protocol{Better Randomness Expansion}{A protocol that cheats Alice
+  and Bob and has a better efficiency in expanding the number of random
+bits.\label{proto:cheat-randomness-increase}}{
+  \begin{enumerate}
+    \item Using the random bits as input, decide if you want to send
+      $00$ to Alice and Bob, or you want to send random bits from the input.
+    \item If Alice and Bob win the CHSH game with high probability
+      for the random rounds, they must be playing optimally in all rounds.
+  \end{enumerate}
+  This boost the number of random bits from $n$ to $O(2^n)$. (Pironio
+  showed a similar protocol earlier in 2010 that went from $n$ to $O(n^2)$.)
+}
+
+It was later shown by Coudron et al in 2013 that you cannot beat a $n
+\to 2^{2^n}$ efficiency using `non-adaptive protocols'. Coudron and
+Yuen in 2014 also showed that if you have $4$ provers, then you can
+chain the protocol infinitely by alternating between the two sets of provers.
