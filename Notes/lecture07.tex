@@ -1,0 +1,85 @@
+\section{Lecture 7}
+
+\subsection{Quantum Key Distribution}
+\protocol{BB84 QKD Protocol}{Bennett and Brassard, 1984\label{proto:bb84}}{
+  \begin{enumerate}
+    \item Alice chooses a random bit string $x \in {\{0,1\}}^n$ and a
+      random basis string $b \in {\{0,1\}}^n$. For each $i$, Alice
+      prepares the qubit $\ket{\psi_i} = H^{b_i}\ket{x_i}$ and sends
+      the state $\ket{\psi} = \ket{\psi_1}\cdots\ket{\psi_n}$ to Bob.
+    \item Bob chooses a random basis string $b' \in {\{0,1\}}^n$ and
+      measures the $i$-th qubit in the basis $b'_i$, obtaining the
+      bit string $x' \in {\{0,1\}}^n$.
+    \item Alice and Bob publicly announce their basis strings $b$ and
+      $b'$. They keep the bits $x_i$ and $x'_i$ for which $b_i =
+      b'_i$ and discard the rest. With high probability, they will
+      have at least $n/2$ bits left.
+    \item Alice and Bob publicly announce a random subset (about half) of the
+      matching bits to check for errors. If the error rate is above
+      a certain threshold, they abort the protocol. Otherwise, they
+      use the remaining bits as their shared secret key.
+  \end{enumerate}
+}
+
+\subsubsection{What Happens if Device(s) Fail?} % texlab: ignore
+A solution was proposed by Ekert in 1991, which requires the use of CHSH.
+
+\protocol{E91 QKD Protocol}{Ekert, 1991 (Device-Independent
+QKD)\label{proto:e91}}{
+  \begin{enumerate}
+    \item Alice and Bob share $n$ EPR pairs.
+    \item Alice randomly chooses a basis from one of $\{X, Z, \frac{X
+      + Z}{\sqrt{2}}, \frac{X - Z}{\sqrt{2}}\}$ to measure her qubits
+      and Bob does the same.
+    \item Alice and Bob publicly announce their basis choices. They
+      keep the bits for which their bases are the same.
+    \item Alice and Bob then announce their bits for the CHSH-esque
+      rounds. If they win with a probability close to
+      $\cos^2(\pi/8)$, they know that there is no sabotage done by an
+      eavesdropper.
+  \end{enumerate}
+}
+
+\subsection{Classical Verification of Quantum Computation}
+
+\subsubsection{Quantum Circuit Evaluation}
+Give as input a quantum circuit $C$, an input state
+$\ket{\mathsf{input}}$, the goal is to distinguish between the cases
+where $C\ket{\mathsf{input}}$ is close to $\ket{0}$ or close to $\ket{1}$.
+We want both completeness, i.e., in the case where
+$C\ket{\mathsf{input}}$ is close to $\ket{0}$, the verifier accepts
+with high probability ($\geq 2/3$), and soundness, i.e., in the case where
+$C\ket{\mathsf{input}}$ is close to $\ket{1}$, the verifier accepts
+with low probability ($\leq 1/3$).
+
+\begin{theorem}[Grilo '19]\label{thm:grilo19-qckt-eval}
+  Quantum circuit evaluation can be solved with a $2$-prover,
+  $1$-round non-local game.
+\end{theorem}
+
+We start with the local Hamiltonian problem.
+\begin{definition}[$k$-local interaction]
+  A $k$-local interaction is defined as a matrix \[H_\text{local} =
+  A_S\otimes I_{\overline{S}},\] where $S \subseteq [n]$ and $\abs{S}
+  \leq k$. This can also be a $k$-local projection or a $k$-local
+  binary observable.
+\end{definition}
+
+\begin{definition}[$k$-local Hamiltonian]
+  We can also define a $k$-local Hamiltonian as, \[H =
+  \frac{1}{m}\sum_{i=1}^m H_i,\] where each $H_i$ is a Hermitian
+  $k$-local interaction.
+\end{definition}
+
+Our goal with this protocol will be to distinguish whether \[\exists
+  \ket{\psi} \in \calH_n: \brakett{\psi | H}{\psi} \leq \alpha(n) \iff
+\lambda_0(H) \leq \alpha(n).\]
+OR \[\forall \ket{\psi} \in \calH_n: \brakett{\psi | H}{\psi} \geq
+\beta(n) \iff \lambda_0(H) \geq \beta(n).\]
+
+We can now define an $XZ$ Hamiltonian as
+\begin{definition}[$XZ$ Hamiltonian]
+  An $XZ$ Hamiltonian is defined as \[H = \frac{1}{m}\sum_{i=1}^m
+  \Theta_i H_i,\] where each $H_i$ is an $XZ$ interaction and
+  $\Theta_i \in \{\pm 1\}$.
+\end{definition}
