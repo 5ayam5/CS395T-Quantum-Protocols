@@ -1,0 +1,145 @@
+\section{Anticommuting Observables}
+\begin{solution}[label=ques:2]
+  \begin{question}
+    Suppose $A$ and $B$ are binary observables on a Hilbert space
+    $\bbC^d$ that satisfy $AB = -BA$. Show that there exists a
+    unitary on $\bbC^d$ such that
+    \[UAU^\dagger = Z \otimes \bbI_{d/2} =
+      \begin{pmatrix}
+        1 & 0\\
+        0 & -1
+      \end{pmatrix} \otimes \bbI_{d/2}\quad\text{and}\quad
+      UBU^\dagger = X \otimes \bbI_{d/2} =
+      \begin{pmatrix}
+        0 & 1\\
+        1 & 0
+    \end{pmatrix}\]
+    where $\bbI_{d/2}$ is the identity of dimension $d/2$.
+
+    \textit{Hint:} follow the proof we showed in class of the $d=2$
+    case, but generalize the steps to block matrices. Be careful: the
+    blocks may have different dimensions!
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    We proceed in the proof in the same way as the lectures. Since $A$
+    is a binary observable, there exists a unitary $V$, and an
+    integer $r$ such that (splitting the space into the $+1$ and $-1$
+    eigenspaces of $A$)
+    \[VAV^\dagger =
+      \begin{pmatrix}
+        \bbI_r & 0\\
+        0 & -\bbI_{d-r}
+    \end{pmatrix}.\]
+    We can write $VBV^\dagger$ as
+    \[VBV^\dagger =
+      \begin{pmatrix}
+        B_{11} & B_{12}\\
+        B_{21} & B_{22}
+    \end{pmatrix}\]
+    where $B_{11}$ is a $r\times r$ matrix, $B_{22}$ is a $(d-r) \times
+    (d-r)$ matrix, and $B_{12}, B_{21}$ are matrices of dimensions
+    $r\times (d-r)$ and $(d-r)\times r$ respectively.
+    We can now compute $VABV^\dagger$ and $VBAV^\dagger$ as
+    \[VABV^\dagger =
+      \begin{pmatrix}
+        \bbI_r & 0\\
+        0 & -\bbI_{d-r}
+      \end{pmatrix}
+      \begin{pmatrix}
+        B_{11} & B_{12}\\
+        B_{21} & B_{22}
+      \end{pmatrix} =
+      \begin{pmatrix}
+        B_{11} & B_{12}\\
+        -B_{21} & -B_{22}
+    \end{pmatrix}\]
+    and
+    \[VBAV^\dagger =
+      \begin{pmatrix}
+        B_{11} & -B_{12}\\
+        B_{21} & -B_{22}
+    \end{pmatrix}.\]
+    Since $AB = -BA$, we have that $VABV^\dagger = -VBAV^\dagger$,
+    which implies that $B_{11} = B_{22} = 0$. We can now write $VBV^\dagger$ as
+    \[VBV^\dagger =
+      \begin{pmatrix}
+        0 & B_{12}\\
+        B_{21} & 0
+    \end{pmatrix}.\]
+    Additionally, since $B$ is a binary observable, we have that
+    \[(VBV^\dagger)^2 =
+      \begin{pmatrix}
+        B_{12}B_{21} & 0\\
+        0 & B_{21}B_{12}
+    \end{pmatrix} = \bbI_d.\]
+    This implies that $B_{12}B_{21} = \bbI_r$ and $B_{21}B_{12} =
+    \bbI_{d-r}$, which implies that $B_{12}$ and $B_{21}$ are both
+    invertible. This can only happen if $r = d-r$, which implies that
+    $d$ is even and $r = d/2$. From this, we also get that $B_{12}$ and $B_{21}$
+    are inverses of each other. We can now write $VBV^\dagger$ as
+    \[VBV^\dagger =
+      \begin{pmatrix}
+        0 & B_{12}\\
+        B_{12}^{-1} & 0
+    \end{pmatrix}.\]
+    We can now write $B_{12}$ as $B_{12} = W\Sigma T^\dagger$ where
+    $W, T$ are unitaries and $\Sigma$ is a diagonal matrix with
+    non-negative entries. Since $B_{12}$ is invertible, $\Sigma$ has
+    no zero entries, and since $B_{12}B_{21} = \bbI_{d/2}$, we have
+    that $\Sigma^2 = \bbI_{d/2}$, which implies that $\Sigma =
+    \bbI_{d/2}$. We can now write $B_{12} = WT^\dagger$, and we have that
+    \[VBV^\dagger =
+      \begin{pmatrix}
+        0 & WT^\dagger\\
+        TW^\dagger & 0
+    \end{pmatrix}.\]
+    Now we can define another unitary $S$ as
+    \[S =
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & WT^\dagger
+    \end{pmatrix}.\]
+    We can now compute $SVAV^\dagger S^\dagger$ and $SVBV^\dagger S^\dagger$ as
+    \[SVAV^\dagger S^\dagger =
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & WT^\dagger
+      \end{pmatrix}
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & -\bbI_{d/2}
+      \end{pmatrix}
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & TW^\dagger
+      \end{pmatrix} =
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & -\bbI_{d/2}
+    \end{pmatrix}\]
+    and
+    \[SVBV^\dagger S^\dagger =
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & WT^\dagger
+      \end{pmatrix}
+      \begin{pmatrix}
+        0 & WT^\dagger\\
+        TW^\dagger & 0
+      \end{pmatrix}
+      \begin{pmatrix}
+        \bbI_{d/2} & 0\\
+        0 & TW^\dagger
+      \end{pmatrix} =
+      \begin{pmatrix}
+        0 & \bbI_{d/2}\\
+        \bbI_{d/2} & 0
+    \end{pmatrix}.\]
+    Therefore, we have that $S V A V^\dagger S^\dagger = Z \otimes
+    \bbI_{d/2}$ and $S V B V^\dagger S^\dagger = X \otimes
+    \bbI_{d/2}$. We can now define $U = S V$, and we have that
+    $UAU^\dagger = Z \otimes \bbI_{d/2}$ and $UBU^\dagger = X \otimes
+    \bbI_{d/2}$, as desired.
+  \end{proof}
+\end{solution}

@@ -1,0 +1,100 @@
+\section{Stabilizers}
+Recall the Pauli $X$ and $Z$ matrices from class
+\[X =
+  \begin{pmatrix}
+    0 & 1\\
+    1 & 0
+  \end{pmatrix},\qquad
+  Z =
+  \begin{pmatrix}
+    1 & 0\\
+    0 & -1
+\end{pmatrix}.\]
+
+\begin{solution}[label=ques:1a]
+  \begin{question}
+    Write an eigendecomposition for $X\otimes X$ and $Z\otimes Z$.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    The eigendecomposition of $X\otimes X$ is given by
+    \[X\otimes X =
+    \left(\ketbra{++}\ +\ \ketbra{--}\right)\ -\ \left(\ketbra{+-}\ +\ \ketbra{-+}\right)\]
+    where $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt{2}$.
+
+    The eigendecomposition of $Z\otimes Z$ is given by
+    \[Z\otimes Z = \left(\ketbra{00} + \ketbra{11}\right) -
+    \left(\ketbra{01} + \ketbra{10}\right).\]
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1b]
+  \begin{question}
+    A state $\ket{\psi}$ is \textit{stabilized} by an operator $M$ if
+    $M\ket{\psi} = \ket{\psi}$.
+    Write down the states stabilized by
+    \begin{enumerate}
+      \item $X\otimes I$ and $I\otimes Z$.
+      \item $X\otimes X$ and $Z\otimes Z$.
+      \item $X\otimes X$ and $-Z\otimes Z$.
+    \end{enumerate}
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    The state stabilized by the respective operators are
+    \begin{enumerate}
+      \item $\ket{+0}$.
+      \item $\frac{1}{\sqrt{2}}(\ket{00} + \ket{11})$.
+      \item $\frac{1}{\sqrt{2}}(\ket{01} + \ket{10})$.
+    \end{enumerate}
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1c]
+  \begin{question}
+    Is there a state stabilized by $X\otimes X$ and $Z\otimes I$? If
+    not, why not?
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    No, there is no such state since $X\otimes X$ and $Z\otimes I$ do
+    not commute, and therefore cannot be simultaneously diagonalized.
+    Or in other words, using the result from class (or
+    Question~\ref{ques:2}), there exists a unitary that makes the
+    operators equivalent to the $X\otimes I$ and the $Z\otimes I$
+    operators, and there is no single qubit state that is stabilized
+    by both $X$ and $Z$.
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:1d]
+  \begin{question}
+    Suppose that $\brakett{\psi | (X\otimes X + Z\otimes Z)}{\psi}
+    \geq 2 - \varepsilon$. Find a bound on the squared inner product
+    ${\norm{\brakett{\psi}{\EPR}}}^2$ between $\ket{\psi}$ and the
+    $\epr$ state, as a function of $\varepsilon$.
+
+    \textit{Hint:} consider the eigendecomposition of the matrix
+    $X\otimes X + Z\otimes Z$.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    From the eigendecomposition of $X\otimes X + Z\otimes Z$, we have
+    \[X\otimes X + Z\otimes Z = 2\ketbra{\EPR} - 2\ketbra{\psi^-}\]
+    where $\ket{\psi^-} = \frac{1}{\sqrt{2}}(\ket{01} - \ket{10})$.
+    This is because the other two states in the Bell basis each
+    commute and anti-commute with one of the two operators, and
+    therefore have eigenvalue $0$. We can now write
+    \begin{align*}
+      \brakett{\psi | (X\otimes X + Z\otimes Z)}{\psi} &=
+      2\brakett{\psi | \EPR}{\psi} - 2\brakett{\psi | \psi^-}{\psi}\\
+      &\leq 2\brakett{\psi | \EPR}{\psi}\\
+      &\leq 2\norm{\brakett{\psi}{\EPR}}^2.
+    \end{align*}
+    Combining this with the given inequality, we have
+    \begin{align*}
+      2\norm{\brakett{\psi}{\EPR}}^2 &\geq 2 - \varepsilon\\
+      \implies \norm{\brakett{\psi}{\EPR}}^2 &\geq 1 - \varepsilon/2.
+    \end{align*}
+  \end{proof}
+\end{solution}

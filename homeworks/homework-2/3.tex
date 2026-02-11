@@ -1,0 +1,87 @@
+\section{Tsirelson's Inequality}
+Recall that Tsirelson's bound states that for any state $\ket{\psi}$
+and local observables $A_0, A_1, B_0, B_1$ acting on $\ket{\psi}$,
+\[\brakett{\psi | A_0 \otimes B_0 + A_0 \otimes B_1 + A_1 \otimes B_0
+- A_1 \otimes B_1}{\psi} \leq 2\sqrt{2}.\]
+Define
+\[\calS_\text{CHSH} = A_0 \otimes B_0 + A_0 \otimes B_1 + A_1 \otimes
+B_0 - A_1 \otimes B_1.\]
+Tsirelson's bound can be restated as saying that the maximum
+eigenvalue of $\calS_\text{CHSH}$ is at most $2\sqrt{2}$.
+
+In this problem, we will look at the three other proofs of
+Tsirelson's bound that I'm aware of.
+
+\begin{solution}[label=ques:3a]
+  \begin{question}
+    \textbf{The ``standard proof''.} (At least, this proof seems to
+    me to be the most standard.) It begins with the totally
+    unmotivated (in my opinion) step of considering the
+    \textit{square} of $\calS_\text{CHSH}$. Verify for yourself the
+    following magical equation (no written proof is needed):
+    \[\calS_\text{CHSH}^2 = 4I\otimes I + (A_0A_1 - A_1A_0) \otimes
+    (B_0B_1 - B_1B_0).\]
+    \begin{enumerate}
+      \item\label{item:3ai} Show that this implies that
+        $\calS_\text{CHSH}^2 \preceq
+        8I\otimes I$, where $A \preceq B$ denotes the semidefinite
+        ordering (i.e., $B - A$ is PSD).
+      \item Explain why part~\ref{item:3ai} implies Tsirelson's bound.
+    \end{enumerate}
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    \begin{enumerate}
+      \item The inequality (after some simple algebraic manipulation)
+        can be re-written as
+        \[\brakett{\psi | (A_0A_1 - A_1A_0) \otimes (B_0B_1 -
+        B_1B_0)}{\psi} \leq 4,\]
+        for all states $\ket{\psi}$. Since $A_0A_1 -
+        A_1A_0$ and $B_0B_1 - B_1B_0$ are both anti-Hermitian, we
+        know that their tensor product is Hermitian. Since
+        $A_0, A_1, B_0, B_1$ are all binary observables, we have
+        $\norm{A_0A_1 - A_1A_0} \leq \norm{A_0A_1} + \norm{A_1A_0}
+        \leq 2$ and $\norm{B_0B_1 - B_1B_0} \leq \norm{B_0B_1} + \norm{B_1B_0}
+        \leq 2$. Therefore, we have
+        \begin{align*}
+          \brakett{\psi | (A_0A_1 - A_1A_0) \otimes (B_0B_1 -
+          B_1B_0)}{\psi} &\leq \norm{A_0A_1 - A_1A_0}\cdot
+          \norm{B_0B_1 - B_1B_0}\\
+          &\leq 4.
+        \end{align*}
+      \item Since $\calS_\text{CHSH}^2 \preceq 8I\otimes I$, we have
+        $\brakett{\psi | \calS_\text{CHSH}^2}{\psi} \leq 8$ for all
+        states $\ket{\psi}$. Therefore, $\brakett{\psi
+        |\calS_\text{CHSH}}{\psi}^2 \leq 8$, which implies
+        $\brakett{\psi |\calS_\text{CHSH}}{\psi} \leq
+        2\sqrt{2}$, which is exactly Tsirelson's bound.
+    \end{enumerate}
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:3b]
+  \begin{question}
+    \textbf{The ``sum of squares proof''.} Verify for yourself the
+    following even more magical equation (no written proof is needed):
+    \begin{align*}
+      2\sqrt{2}I\otimes I - &\calS_\text{CHSH} =\\
+      & \frac{1}{\sqrt{2}}\left[{\left(A_0\otimes I - I\otimes
+        \left(\frac{B_0 + B_1}{\sqrt{2}}\right)\right)}^2 +
+        {\left(A_1\otimes I - I\otimes \left(\frac{B_0 -
+      B_1}{\sqrt{2}}\right)\right)}^2\right].
+    \end{align*}
+    Note that the right-hand side is a sum of two Hermitian matrices
+    squared and is therefore positive semidefinite. Explain why this
+    implies Tsirelson's bound.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    Since the right-hand side is a sum of two Hermitian matrices
+    squared, it is positive semidefinite. Therefore, we have
+    \[2\sqrt{2}I\otimes I - \calS_\text{CHSH} \succeq 0,\]
+    which implies $\calS_\text{CHSH} \preceq 2\sqrt{2}I\otimes I$.
+    This implies $\brakett{\psi | \calS_\text{CHSH}}{\psi} \leq
+    2\sqrt{2}$ for all states $\ket{\psi}$, which is exactly
+    Tsirelson's bound.
+  \end{proof}
+\end{solution}
