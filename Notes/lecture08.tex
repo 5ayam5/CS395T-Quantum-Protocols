@@ -1,0 +1,83 @@
+\section{Lecture 8}
+
+Operationally, we perform the following to compute the ``energy'' of
+the state $\ket{\psi}$ with respect to the Hamiltonian $H$:
+\begin{enumerate}
+  \item Pick $i \in, \ldots, m$ uniformly at random
+  \item Measure $H_i \to \{\pm 1\}$, call it $b$
+  \item Accept with probability $\frac{1 + \theta_i b}{2}$
+\end{enumerate}
+
+The probability of accepting can now be written as
+\begin{align*}
+  \pr{\text{accept}} &= \sum_{i=1}^m \frac{1}{m}\left(\pr{b = 1\mid
+  i}\frac{1 + \theta_i}{2} + \pr{b = -1\mid i}\frac{1 - \theta_i}{2}\right)\\
+  &= \frac{1 + \brakett{\psi | H}{\psi}}{2}
+\end{align*}
+
+The reason this result is important is because of Theorem~\ref{thm:bl08}.
+
+\begin{theorem}[Biamonte-Love '08]\label{thm:bl08}
+  Given an instance $(C, \ket{\mathsf{input}})$ of quantum circuit
+  evaluation, we can efficiently conmpute an $XZ$ Hamiltonian $H$ such that
+  \begin{itemize}
+    \item If $C$ accepts $\ket{\mathsf{input}}$ with probability
+      $\geq 2/3$, then $\lambda_0(H) \leq \alpha(n)$.
+    \item If $C$ accepts $\ket{\mathsf{input}}$ with probability
+      $\leq 1/3$, then $\lambda_0(H) \geq \beta(n)$.
+  \end{itemize}
+  It is also guaranteed that $\beta(n) - \alpha(n) \geq 1/\poly(n)$.
+\end{theorem}
+
+We also have the result in Theorem~\ref{thm:mf18}. Note that the
+result also holds in the case where the untrusted source might try to
+cheat by entangling the input, and this is a result from Kitaev-Shen-Vyalyi '02.
+
+\begin{theorem}[Morimae-Fitzsimons '18]\label{thm:mf18}
+  If we have $t$ copies of an untrusted state $\ket{\psi}$ promised
+  to be the ground state of a $XZ$-Hamiltonian, and a trusted
+  measuring device, we can accept the state with high confidence by
+  doing the following:
+  \begin{enumerate}
+    \item Repeat the ``energy'' estimation procedure from above $t$ times.
+    \item Accept if fraction of acceptances is $\leq \frac{1 +
+      \frac{\beta + \alpha}{2}}{2}$.
+  \end{enumerate}
+\end{theorem}
+
+Now we want provers to use this protocol and we can do this by
+forcing them to perform $X/Z$ measurements but only on the $\epr$
+state. We can do this by performing teleportation. Suppose you want to measure
+$\ket{\psi}$ in the $X/Z$ basis, and you know the syndrome measurement results
+from teleportation, $S_Z, S_X \in \{0, 1\}$. Then if
+\begin{itemize}
+  \item you want to measure in the $X$ basis, ask Bob to measure in $X$ basis
+    and flip the result if $S_Z = 1$.
+  \item you want to measure in the $Z$ basis, ask Bob to measure in $Z$ basis
+    and flip the result if $S_X = 1$.
+\end{itemize}
+
+We can now summarize the entire protocol in
+Protocol~\ref{proto:qckt-eval}. The reason the protocol works is
+because Bob always sees uniformly random strings.
+
+\protocol{Grilo '19 protocol}{\label{proto:qckt-eval}}{
+  \begin{itemize}
+    \item With probability $1/2$ do \underline{Energy Test}:
+      \begin{enumerate}
+        \item Sample $i_1, \ldots i_t \sim \{1, \ldots, m\}$. Let
+          $\overline{H} = H_{i_1} \otimes \cdots \otimes H_{i_t}$.
+        \item Sample $W \sim {\{X, Z\}}^{10nt}$ and send to Bob.
+        \item Map the Hamiltonian terms to some of the $10nt$ sampled
+          $X$ and $Z$ measurements. Let the mapping be called $Q$.
+        \item Have Alice perform the teleportation circuit imbibing
+          the chosen embedding $Q$.
+        \item Correct Bob's measurments using syndromes received from Alice.
+        \item Accept if we obtain low energy, i.e., if the fraction
+          of acceptances is $\leq \frac{1 +
+          \frac{\beta + \alpha}{2}}{2}$.
+      \end{enumerate}
+    \item With probability $1/2$ do \underline{Pauli Braiding Test}
+      (not giving details)
+  \end{itemize}
+}
