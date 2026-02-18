@@ -1,0 +1,45 @@
+\section{Lecture 9}
+
+\subsection{Mermin-Peres Magic Square Game}
+(Yet another non-local game) Given a $3 \times 3$ grid, Alice is
+given a random row or a random column, whereas Bob is asked to give
+the value of any cell. Alice must fill
+in the row/column with bits such that the parity of the row is even,
+while the column should be filled with bits such that the parity of the
+column is odd. Alice and Bob win if they assign the same bit to the
+cell at the intersection of their row and column, and they satisfy
+the parity conditions.
+\par Classically, the best Alice and Bob can do is win with probability
+$17/18$.
+\par We want that all measurements in a single row or column commute, so
+that Alice and Bob can perform their measurements simultaneously and
+in any order they want. We also use the fact that commuting matrices
+have a simultaneous eigenbasis (and vice versa). Let the observables
+be defined as
+\begin{align*}
+  \begin{array}{ccc}
+    A^1 & A^2 & A^3 \\
+    A^4 & A^5 & A^6 \\
+    A^7 & A^8 & A^9
+  \end{array}
+\end{align*}
+Since we want the row sum to be even, we want $A^1 A^2 A^3 = A^4 A^5
+A^6 = A^7 A^8 A^9 = I$ (this will be true since we want the relation
+to hold for all orthonormal bases). Since we want the column sum to
+be odd, we want $A^1 A^4 A^7 = A^2 A^5 A^8 = A^3 A^6 A^9 = -I$.
+\par We can now fill in the boxes as follows:
+\begin{align*}
+  \begin{array}{ccc}
+    I \otimes Z & Z \otimes I & Z \otimes Z \\
+    X \otimes I & I \otimes X & X \otimes X \\
+    -X \otimes Z & -Z \otimes X & Y \otimes Y
+  \end{array}
+\end{align*}
+\par Note that this holds for any $2$-qubit state. Therefore, as a
+single person game,
+you need to give a state and a sequence of measurements that
+satisfies the win condition of any choice of row and column.
+\par For the two-player game, Alice and Bob share $2 \epr$ pairs, and
+they perform the above measurements on the corresponding qubit of the
+$\epr$ pair they hold. This strategy wins with probability $1$, and the above
+strategy is rigid (and robust).
