@@ -1,0 +1,88 @@
+\section{Lecture 11}
+
+\subsection{Haar Measure}
+\begin{definition}[Haar Measure]\label{def:haar}
+  The Haar measure is the unique unitarily invariant distribution
+  over $d$ dimensional states.
+\end{definition}
+In other words, for any unitary $U$,
+\[
+  \ket{\psi} \sim \haar(d) \approxeq U\ket{\psi'}\text{ where }
+  \ket{\psi'} \sim \haar(d).
+\]
+
+Operationally, we can sample from $\haar(d)$ by following these steps:
+\begin{enumerate}
+  \item For each $j\in [d]$, sample $x_j,y_j\sim\mathcal{N}(0,1)$ independently.
+  \item Set $\ket{\hat{\psi}} = \sum_{j=1}^d (x_j + i y_j)\ket{j}$.
+  \item Output $\ket{\psi} = \ket{\hat{\psi}}/\|\hat{\psi}\|$.
+  \item (Physicist's approximation) Output $\ket{\psi} =
+    \ket{\hat{\psi}}/\sqrt{2d}$.
+\end{enumerate}
+
+For any state $\ket{\psi} \sim \haar(d)$, define
+\[p = {\abs{\braket{1|\psi}}}^2.\]
+Then $\expectation{p} = 1/d$ from linearity of expectation and
+unitary invariance. Additionally, if we use the physicist's
+approximation, then $p$ is distributed as
+\[p \sim \exp(1/d).\]
+
+\subsubsection{Complexity of Haar-Random States}
+\begin{align*}
+  &\pr[\haar(d)]{\ket{\psi}\text{ is $\varepsilon$-close to
+  }C\ket{0}\text{ for some circuit }C\text{ of size }\leq s}\\
+  &\qquad\leq\sum_{\abs{C}\leq
+  s}\pr[\haar(d)]{{\abs{\braket{0|C^\dagger|\psi}}}^2 \geq 1-\varepsilon}\\
+  &\qquad\leq n^{O(s)}\cdot \exp\left(-2^n(1 - \varepsilon)\right)\\
+  &\qquad\exp\left(O(s\log{n} - 2^n)\right)
+\end{align*}
+
+From here, we can conclude that to cover all Haar-random states, we
+require $s = \Omega(2^n/\log{n})$.
+
+\subsubsection{Some Fun Scenarios}
+\begin{itemize}
+  \item \textbf{Scenario 1:}
+    \begin{enumerate}
+      \item Pick $\ket{\psi} \sim \haar(2^n)$.
+      \item Prepare $n$ qubits in $\ket{\psi}$.
+    \end{enumerate}
+  \item \textbf{Scenario 2:}
+    \begin{enumerate}
+      \item Pick $x \sim {\{0, 1\}}^n$.
+      \item Prepare $n$ qubits in $\ket{x}$.
+    \end{enumerate}
+  \item \textbf{Scenario 1':}
+    \begin{enumerate}
+      \item Pick $\ket{\psi} \sim \haar(2^n)$.
+      \item Prepare $2n$ qubits in $\ket{\psi}^{\otimes 2}$.
+    \end{enumerate}
+  \item \textbf{Scenario 2':}
+    \begin{enumerate}
+      \item Pick $x \sim {\{0, 1\}}^n$.
+      \item Prepare $2n$ qubits in $\ket{x}^{\otimes 2}$.
+    \end{enumerate}
+\end{itemize}
+
+Now, the fun part is that you cannot distinguish between Scenarios 1
+and 2 since the density matrix in both cases is $I/2^n$. However, you
+can distinguish between Scenarios 1' and 2' by just measuring all
+qubits in the computational basis, and checking if the first $n$
+qubits are the same as the last $n$ qubits. This will happen with $1$
+probability in Scenario 2', and with a very small probability in
+Scenario 1' (since $\ket{\psi}$ is Haar-random).
+
+\subsection{Symmetric Subspace}
+Fix $d, k \in \bbN$. For a permutation $\pi \in S_k$, define the
+unitary $R_\pi$ acting on ${(\bbC^d)}^{\otimes k}$ as
+\[R_\pi\ket{\psi_1}\ket{\psi_2}\cdots\ket{\psi_k} =
+\ket{\psi_{\pi(1)}}\ket{\psi_{\pi(2)}}\cdots\ket{\psi_{\pi(k)}}.\]
+
+We can now define the symmetric subspace as
+\[
+  \mathsf{Sym}(d, k) := \left\{\ket{v} \in {(\bbC^d)}^{\otimes k}\mid
+  \forall \pi \in S_k, R_\pi\ket{v} = \ket{v}\right\}
+\]
+
+A trivial result from here will be that ${\ket{\psi}}^{\otimes k} \in
+\mathsf{Sym}(d, k)$ for any $\ket{\psi} \in \bbC^d$.
