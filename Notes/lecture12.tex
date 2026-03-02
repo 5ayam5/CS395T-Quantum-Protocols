@@ -1,0 +1,79 @@
+\section{Lecture 12}
+
+Let $\Pi^{\sym}_{d,k}$ be the orthogonal projector onto $\sym(d, k)$.
+\begin{claim}
+  Let $\rho = \expectation[\ket{\psi} \sim
+  \haar(d)]{\ketbra{\psi}^{\otimes k}}$. Then \[\Pi^{\sym}_{d,k} \rho
+  \Pi^{\sym}_{d,k} = \rho.\]
+\end{claim}
+\begin{proof}
+  We can write $\Pi \rho \Pi$ as
+  \begin{align*}
+    \Pi \rho \Pi &= \expectation[\ket{\psi} \sim
+    \haar(d)]{\Pi\ketbra{\psi}^{\otimes k}\Pi} \\
+    &= \expectation[\ket{\psi} \sim
+    \haar(d)]{\ketbra{\psi}^{\otimes k}} \\
+    &= \rho.
+  \end{align*}
+\end{proof}
+
+\begin{theorem}[Property of Projective Subspace]
+  We can compute $\rho$ as
+  \[
+    \rho = \expectation[\ket{\psi} \sim
+    \haar(d)]{\ketbra{\psi}^{\otimes k}} =
+    \frac{\Pi^{\sym}_{d,k}}{\Tr(\Pi^{\sym}_{d,k})} =
+    \frac{\Pi^{\sym}_{d,k}}{\text{dim}(\sym(d, k))} =
+    \frac{\Pi^{\sym}_{d,k}}{\binom{d+k-1}{k}}.
+  \]
+\end{theorem}
+
+\subsection{How to Find a Basis for \texorpdfstring{$\sym(d,
+k)$}{Sym(d, k)}?} % texlab: ignore
+Suppose $\ket{\psi} \in \sym(d, k)$. For any $x \in {[d]}^k$, if
+$\brakett{x}{\psi} = \alpha_x$, then $\forall \pi \in S_k,
+\brakett{x}{R_\pi \psi} = \alpha_x$. Note that this is the same as computing
+$\alpha_{\pi^{-1}(x)} = \alpha_{\pi(x)}$, for all permutations $\pi$.
+\par We can now define $\text{count}(x) \in \bbN^d$ as the vector
+that counts the frequency of each $i \in [d]$. We will also have
+$\sum_i {\text{count}(x)}_i = k$.
+\par Now, give $\tau \in \bbN^d$ with $\sum_i \tau_i = k$, we can define
+\[
+  \ket{\type(\tau)} :=  \frac{\sum_{\substack{x\in
+    {[d]}^k\\\text{count}(x) = \tau}}
+  \ket{x}}{\sqrt{\binom{k}{\tau}}},
+
+\]
+where $\binom{k}{\tau} = \frac{k!}{\tau_1!\tau_2!\cdots\tau_d!}$ is
+the multinomial coefficient.
+
+\begin{theorem}[Orthonormal Basis for $\sym(d, k)$]
+  The vectors $\ket{\type(\tau)}$ for all $\tau \in \bbN^d$ with
+  $\sum_i \tau_i = k$ are an orthonormal basis for $\sym(d, k)$.
+\end{theorem}
+
+\begin{proof}
+  It is easy to see from the definition that they have unit norm and
+  are orthogonal. To see why they span $\sym(d, k)$, let $\psi \in \sym(d, k)$,
+  then we can write $\ket{\psi}$ as
+  \begin{align*}
+    \ket{\psi} &= \sum_{x\in {[d]}^k} \alpha_x \ket{x}\\
+    &= \sum_{\substack{\tau \in \bbN^d\\\sum_i \tau_i = k}}
+    \sum_{\substack{x\in {[d]}^k\\\text{count}(x) = \tau}} \alpha_x \ket{x}\\
+    &= \sum_{\substack{\tau \in \bbN^d\\\sum_i \tau_i = k}} \beta_\tau
+    \ket{\type(\tau)},
+  \end{align*}
+  where $\beta_\tau = \sqrt{\binom{k}{\tau}}\alpha_x$ for any $x$ such that
+  $\text{count}(x) = \tau$.
+\end{proof}
+
+\begin{corollary}
+  The dimension of $\sym(d, k)$ is $\binom{d+k-1}{k}$.
+\end{corollary}
+
+\begin{theorem}[Simpler way of Writing $\Pi^{\sym}_{d, k}$]
+  We can write $\Pi^{\sym}_{d, k}$ as
+  \[
+    \Pi^{\sym}_{d, k} = \frac{1}{k!}\sum_{\pi \in S_k} R_\pi.
+  \]
+\end{theorem}
