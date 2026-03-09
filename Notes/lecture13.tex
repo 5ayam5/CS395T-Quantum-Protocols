@@ -1,0 +1,36 @@
+\section{Lecture 13}
+
+\subsection{Pseudorandomness}
+
+\subsubsection{\texorpdfstring{$t$}{t}-design}
+\begin{definition}[$t$-design]
+  A distribution $\calD$ over $\bbC^d$ is a $t$-design if
+  \[
+    \expectation[\haar(d)]{\ketbra{\psi}^{\otimes t}} =
+    \expectation[\calD]{\ketbra{\psi}^{\otimes t}}.
+  \]
+\end{definition}
+
+\begin{definition}[$\varepsilon$-approximate $t$-design]
+  \sloppypar{A distribution $\calD$ over $\bbC^d$ is an
+  $\varepsilon$-approximate $t$-design if}
+  \[
+    (1 - \varepsilon) \expectation[\haar(d)]{\ketbra{\psi}^{\otimes t}} \preceq
+    \expectation[\calD]{\ketbra{\psi}^{\otimes t}}
+    \preceq (1 + \varepsilon) \expectation[\haar(d)]{\ketbra{\psi}^{\otimes t}},
+  \]
+  where $A \preceq B$ means that $B - A$ is positive semidefinite.
+\end{definition}
+
+\begin{corollary}
+  Let $\Pi$ be a projector, $\calD$ be an $\varepsilon$-approximate
+  $t$-design, and define
+  \[
+    p_\calD = \expectation[\calD]{\Tr\left(\Pi \ketbra{\psi}\right)}.
+  \]
+  Then,
+  \[
+    (1 - \varepsilon) p_{\haar} \leq p_\calD \leq (1 + \varepsilon) p_{\haar},
+  \]
+  where $p_{\haar} = \expectation[\haar(d)]{\Tr{\Pi \ketbra{\psi}}}$.
+\end{corollary}
