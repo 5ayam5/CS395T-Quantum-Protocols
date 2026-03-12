@@ -5,6 +5,8 @@ Notes/*
 !Notes/*.pdf
 scribe/*
 !scribe/*.tex
+!scribe/*.sty
+!scribe/*.bib
 !scribe/*.pdf
 homeworks/**
 !homeworks/*/
