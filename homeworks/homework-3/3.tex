@@ -1,0 +1,116 @@
+\section{\texorpdfstring{$\haar(d)$}{haar(d)} moments}
+
+\begin{solution}[label=ques:3a]
+  \begin{question}
+    Let $M\in \bbc^{d\times d}$ be a matrix. Show that
+    \[
+      \expectation[\ket{\psi}\sim \haar(d)]{\brakett{\psi|M}{\psi}} =
+      \frac{\Tr(M)}{d}.
+    \]
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    We can decompose any matrix $M$ as $UDV^\dagger$ where $U$ and
+    $V$ are unitary matrices and $D$ is a diagonal matrix.
+    Additionally since $M$ is a square matrix of dimension $d$, all
+    three of these matrices are of dimension $d\times d$. We can then write
+    \begin{align*}
+      \expectation[\ket{\psi}\sim \haar(d)]{\brakett{\psi|M}{\psi}} &=
+      \expectation[\ket{\psi}\sim \haar(d)]{\brakett{\psi|UDV^\dagger}{\psi}}\\
+      &= \expectation[\ket{\psi}, \ket{\phi}\sim
+      \haar(d)]{\brakett{\phi|D}{\psi}}\\
+      &= \expectation[\ket{\psi}, \ket{\phi}\sim
+      \haar(d)]{\Tr(D\ketbraa{\psi}{\phi})}\\
+      &= \Tr\left(D\expectation[\ket{\psi}, \ket{\phi}\sim
+      \haar(d)]{\ketbraa{\psi}{\phi}}\right)\\
+      &= \Tr\left(D\expectation[\ket{\psi}\sim \haar(d)]{\ketbra{\psi}}\right)\\
+      &= \Tr\left(D\cdot \frac{\bbI}{d}\right) = \frac{\Tr(M)}{d}.
+    \end{align*}
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:3b]
+  \begin{question}
+    Fix any state $\ket{\varphi}\in \bbC^d$. For any $k \in \bbN$,
+    derive a formula for
+    \[
+      \expectation[\ket{\psi}\sim
+      \haar(d)]{{\abs{\brakett{\varphi}{\psi}}}^{2k}}.
+    \]
+    Hint: use the projector onto the symmetric subspace.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Proof]
+    We can write ${\abs{\brakett{\varphi}{\psi}}}^{2k}$ as
+    ${\left(\brakett{\varphi}{\psi}\brakett{\psi}{\varphi}\right)}^k
+    = \bra{\varphi}^{\otimes k}\ketbra{\psi}^{\otimes
+    k}\ket{\varphi}^{\otimes k}$.
+    We can now compute,
+    \begin{align*}
+      \expectation[\ket{\psi}\sim
+      \haar(d)]{{\abs{\brakett{\varphi}{\psi}}}^{2k}} &=
+      \expectation[\ket{\psi}\sim
+      \haar(d)]{\bra{\varphi}^{\otimes k}\ketbra{\psi}^{\otimes
+      k}\ket{\varphi}^{\otimes k}}\\
+      &= \bra{\varphi}^{\otimes k}\expectation[\ket{\psi}\sim
+      \haar(d)]{\ketbra{\psi}^{\otimes k}}\ket{\varphi}^{\otimes k}\\
+      &= \frac{\bra{\varphi}^{\otimes
+      k}\Pi^\sym_{d,k}\ket{\varphi}^{\otimes k}}{\binom{d+k-1}{k}}\\
+      &= \frac{\bra{\varphi}^{\otimes k}\ket{\varphi}^{\otimes
+      k}}{\binom{d+k-1}{k}}\\
+      &= \frac{1}{\binom{d+k-1}{k}}.
+    \end{align*}
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:3c]
+  \begin{question}
+    Explain why your formula computes the same average when instead
+    of $\haar(d)$, the average is over any $k$-design.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    Since the expectation of the density matrix from a $k$-design is
+    the same as the expectation of the density matrix from
+    $\haar(d)$, as done in step 3 of the previous solution, we can
+    replace the expectation over $\haar(d)$ with an expectation over
+    any $k$-design without changing the value of the expression.
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:3d]
+  \begin{question}
+    We saw that when $\ket{\psi}$ is drawn from the Haar measure, a
+    useful approximation to the random variable
+    ${\abs{\brakett{\varphi}{\psi}}}^2$ is an exponential random
+    variable with mean $1/d$, denoted $\exp(1/d)$. What is
+    \[\expectation[X\sim \exp(1/d)]{X^k}?\]
+    Hinte: If you don't know how to compute this quantity, you may
+    find it helpful to consult
+    \href{https://en.wikipedia.org/wiki/Exponential_distribution}{Wikipedia}.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    Using the notation from Wikipedia, we have $\lambda = d$. Therefore,
+    \[
+      \expectation[X\sim \exp(1/d)]{X^k} &= \int_0^\infty x^k \lambda
+      e^{-\lambda x} dx = \int_0^\infty x^k d e^{-d\cdot x} dx = \frac{k!}{d^k}.
+    \]
+  \end{proof}
+\end{solution}
+
+\begin{solution}[label=ques:3e]
+  \begin{question}
+    Compare your answers to Question~\ref{ques:3b} and
+    Question~\ref{ques:3d}. What do you notice? When would you expect
+    the answer to Question~\ref{ques:3d} to be a good approximation
+    to the answer to Question~\ref{ques:3b}?
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    The answer to Question~\ref{ques:3b} can be approximated by the
+    answer to Question~\ref{ques:3d} when $d \gg k$. Since $\binom{d+k-1}{k} =
+    \frac{(d+k-1)!}{k!(d-1)!} \approx d^k / k!$ % texlab: ignore
+    when $d$ is large in comparison to $k$.
+  \end{proof}
+\end{solution}

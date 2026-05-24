@@ -1,0 +1,78 @@
+\section{Computational hardness is necessary}
+
+\begin{solution}[label=ques:4]
+  \begin{question}
+    Recall that $G: {\{0, 1\}}^\lambda \to {(\bbC^2)}^{\otimes n}$ is
+    a pseudorandom state generator if:
+    \begin{itemize}
+      \item $G$ is computable in quantum polynomial time, and
+      \item For all \underline{polynomial-time} quantum adversaries
+        $\calA$ and polynomials $t = \poly(\lambda)$,
+        \[
+          \abs{\pr[k\sim {\{0,
+            1\}}^\lambda]{\calA\left({G(k)}^{\otimes t}\right) = 1} -
+            \pr[\ket\psi\sim \haar(2^n)]{\calA\left(\ket\psi^{\otimes
+          t}\right) = 1}} \leq \negl(\lambda).
+        \]
+        Explain why the the underlined part is necessary, by showing
+        that pseudorandom state generators do not exist with security
+        against unbounded adversaries. You may assume that $n =
+        \omega(\log \lambda)$.
+    \end{itemize}
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    The density matrix that $\calA$ receives on getting a state from
+    a Haar-random state will be
+    \[\rho_1 = \frac{\Pi^\sym_{2^n,t}}{\binom{2^n+t-1}{t}},\]
+    where $\Pi^\sym_{2^n,t}$ is the projector onto the symmetric
+    subspace of $t$ copies of $n\cdot t$ qubits. On the other hand,
+    the density matrix that $\calA$ receives on getting a state from $G$ will be
+    \begin{align*}
+      \rho_0 = \expectation[k\sim {\{0, 1\}}^\lambda]{\ketbra{G(k)}^{\otimes
+      t}} &= \frac{1}{2^\lambda}\sum_{k\in {\{0,
+      1\}}^\lambda}\ketbra{G(k)}^{\otimes t}
+    \end{align*}
+    Note that $\rho_0$ has rank at most $2^\lambda$ and the
+    eigenvalues will be at least $\frac{1}{2^\lambda}$, while
+    $\rho_1$ has rank $\binom{2^n+t-1}{t} \approx 2^{n\cdot t}$, and
+    the eigenvalues will be all equal at
+    $\frac{1}{\binom{2^n+t-1}{t}}$. Since $n = \omega(\log \lambda)$,
+    we have that $\binom{2^n+t-1}{t} \approx 2^{n\cdot t} \gg 2^\lambda$.
+    Therefore, there exists a basis in which we can measure the two
+    density matrices,
+    and we can get states that do not exist in $\rho_0$ with probability,
+    \begin{align*}
+      p \geq 1 - \frac{2^\lambda}{\binom{2^n+t-1}{t}} \approx 1 -
+      \frac{2^\lambda}{2^{n\cdot t}} \approx 1 - \frac{1}{2^{n\cdot t
+      - \lambda}} \approx 1 - \negl(\lambda).
+    \end{align*}
+    Therefore, we can distinguish the two density matrices with very
+    high probability, which shows that pseudorandom state generators
+    do not exist with security against unbounded adversaries.
+
+    \par \textbf{Slightly more rigorous argument for computing the
+    distinguishing probability (based on office hours discussion):}
+    Let $\Pi = \bbI - \rho_0$ be the projector we use to distinguish
+    the two density matrices. Using this projector, we have $\Tr(\Pi
+    \rho_0) = 0$. We can now compute $\Tr(\Pi \rho_1)$ as,
+    \begin{align*}
+      \Tr(\Pi \rho_1) &= \Tr\left(\left(\bbI - \rho_0\right)\cdot
+      \frac{\Pi^\sym_{2^n,t}}{\binom{2^n+t-1}{t}}\right)\\
+      &= \frac{\Tr\left(\Pi^\sym_{2^n,t}\right)}{\binom{2^n+t-1}{t}} -
+      \frac{\Tr\left(\rho_0\cdot \Pi^\sym_{2^n,t}\right)}{\binom{2^n+t-1}{t}}\\
+      &= 1 - \frac{\Tr\left(\sum_{k\in {\{0, 1\}}^\lambda}\ketbra{G(k)}^{\otimes
+      t}\cdot \Pi^\sym_{2^n,t}\right)}{2^\lambda\cdot \binom{2^n+t-1}{t}}\\
+      &= 1 - \frac{\sum_{k\in {\{0,
+        1\}}^\lambda}\bra{G(k)}^{\otimes
+      k}\Pi^\sym_{2^n,t}\ket{G(k)}^{\otimes k}}{2^\lambda\cdot
+      \binom{2^n+t-1}{t}}\\
+      &= 1 - \frac{\sum_{k\in {\{0,
+      1\}}^\lambda}1}{2^\lambda\cdot \binom{2^n+t-1}{t}}\\
+      &= 1 - \frac{2^\lambda\cdot t!}{\binom{2^n+t-1}{t}} \approx 1 -
+      \frac{2^\lambda}{2^{n\cdot t}} =  1 -
+      \negl(\lambda).
+    \end{align*}
+    Hence, proved.
+  \end{proof}
+\end{solution}

@@ -1,0 +1,30 @@
+\section{\texorpdfstring{$t$}{t}-designs}
+
+\begin{solution}[label=ques:2]
+  \begin{question}
+    For any dimension $d$, give an example of a $1$-design that is
+    not a $2$-design.
+  \end{question}
+  \tcblower{}
+  \begin{proof}[Solution]
+    \sloppypar{} Consider the distribution $\calD$ of uniformly
+    sampling from the set
+    $\{\ket{0}, \ket{1}, \ldots, \ket{d-1}\}$, where $\ket{i}$ is the
+    $i$-th standard basis vector in $\mathbb{C}^d$. This set forms a
+    $1$-design because the average of the projectors onto these
+    states is equal to the identity operator divided by $d$. However,
+    this set does not form a $2$-design since in that case, $\calD$ samples from
+    ${\sym(d, 1)}^{\otimes 2} \neq \sym(d, 2)$. Therefore, the
+    distribution of $2$
+    copies from $\calD$ will strictly differ from the distribution
+    of $2$ copies from the Haar measure, or equivalently, from a
+    sample from $\sym(d, 2)$.
+    \par Note that this is the same example as the one discussed in class
+    where we can distinguish between two copies of computational basis states
+    vs two copies of Haar random states (by measuring in the
+      computational basis and comparing the results from the two
+      registers, if they differ then it is from $\sym(d, 2)$ otherwise
+    it is from ${\sym(d, 1)}^{\otimes 2}$), however, we cannot do so when given
+    a single copy.
+  \end{proof}
+\end{solution}
